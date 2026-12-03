@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sham Talk - شام توك</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}body{background:#000;color:#fff;overflow:hidden;height:100vh}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;gap:22px;padding:14px;background:linear-gradient(#000,transparent);font-weight:900}.top span{opacity:.55}.top .on{opacity:1;border-bottom:3px solid #FE2C55;padding-bottom:3px}
+.feed{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory}.vid{height:100vh;scroll-snap-align:start;position:relative;background:#111;overflow:hidden}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.info{position:absolute;bottom:90px;right:12px;left:70px;z-index:3}.info b{font-size:17px}.follow{border:1px solid #FE2C55;color:#FE2C55;background:#fff;padding:2px 10px;border-radius:6px;font-size:12px;margin-right:8px}.follow.on{background:#FE2C55;color:#fff}.info p{font-size:13px;margin-top:8px}.info small{color:#ddd}
+.actions{position:absolute;left:10px;bottom:95px;z-index:3;display:flex;flex-direction:column;gap:12px;align-items:center}
+.ava{width:52px;height:52px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+.abtn{width:50px;height:50px;background:#ffffff22;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;cursor:pointer}.abtn b{font-size:11px}.liked{background:#FE2C55!important}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;align-items:center;padding:10px 8px 18px;z-index:20;font-size:11px;text-align:center;border-top:1px solid #222}.bottom div{cursor:pointer}.plus{background:#fff;color:#000;padding:0 18px;border-radius:8px;font-size:26px;font-weight:900;border-left:4px solid #25F4EE;border-right:4px solid #FE2C55}
+.page{display:none;height:100vh;overflow-y:auto;padding:60px 14px 100px}.card{background:#111;border-radius:14px;padding:12px;margin-bottom:12px}.card img{width:100%;border-radius:10px;max-height:320px;object-fit:cover}
+input{width:100%;background:#1a1a1a;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin:8px 0}button{background:#FE2C55;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:900;cursor:pointer}
+</style></head><body>
+<div id="homePage"><div class="top"><span>متابعة</span><span class="on">لك</span><span onclick="showPage('searchPage')">🔍</span></div><div class="feed" id="feed"></div></div>
+<div id="searchPage" class="page"><h2>🔍 اكتشف - Sham Talk</h2><input placeholder="دور على فيديو..." oninput="searchV(this.value)"><div id="searchRes"></div><h3 style="margin:12px 0">ترند اليوم 🔥</h3><p>#شام 🇸🇾 #اغاني 🎤 #ضحك 😂 #طبخ 🍳</p></div>
+<div id="uploadPage" class="page"><h2>➕ انشر فيديو</h2><input type="file" id="fileIn" accept="video/*,image/*"><input id="capIn" placeholder="اكتب وصف الفيديو... #شام"><input id="userIn" placeholder="اسمك... مثلا @ahmad"><button onclick="publish()">انشر الآن 🚀</button></div>
+<div id="inboxPage" class="page"><h2>💬 الرسائل</h2><div class="card">👩 <b>سارة</b><br><small>بعتتلك ❤️ على فيديوك</small></div><div class="card">👨 <b>احمد</b><br><small>فيديوك نار 🔥 كمل</small></div></div>
+<div id="profilePage" class="page"><div style="text-align:center"><img src="https://i.pravatar.cc/150?img=12" style="width:90px;height:90px;border-radius:50%;border:3px solid #FE2C55"><h2 id="myName">@انت</h2><p style="color:#aaa">شام 🇸🇾 | Sham Talk</p><button onclick="let n=prompt('اسمك الجديد؟');if(n){document.getElementById('myName').innerText='@'+n}">تعديل البروفايل</button></div></div>
+<div class="bottom"><div onclick="goHome()">🏠<br>الرئيسية</div><div onclick="showPage('searchPage')">🔍<br>اكتشف</div><div onclick="showPage('uploadPage')"><span class="plus">+</span></div><div onclick="showPage('inboxPage')">💬<br>الرسائل</div><div onclick="showPage('profilePage')">👤<br>حسابي</div></div>
+<script>
+let videos=[
+ {user:'@sara_sham',ava:'https://i.pravatar.cc/100?img=47',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800',desc:'سهرة شامية اليوم 🔥 #شام #سوريا',likes:1240,comments:['نار 🔥'],views:'12K'},
+ {user:'@ahmad_homs',ava:'https://i.pravatar.cc/100?img=12',img:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800',desc:'اغنية جديدة - شو رايكن؟ 🎤 #اغاني',likes:856,comments:['حلو'],views:'8K'},
+ {user:'@chef_layla',ava:'https://i.pravatar.cc/100?img=32',img:'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800',desc:'كبسة شامية على اصولها 🍳 #طبخ',likes:3200,comments:['جوعتيني'],views:'45K'},
+ {user:'@omar_fun',ava:'https://i.pravatar.cc/100?img=59',img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800',desc:'مقلب باخوي 😂 #ضحك',likes:5600,comments:['هههه'],views:'120K'},
+];
+let liked={}, followed={};
+function render(){ let f=document.getElementById('feed'); f.innerHTML=''; videos.forEach((v,i)=>{ f.innerHTML+='<div class="vid"><img src="'+v.img+'"><div class="info"><b>'+v.user+'</b> <span class="follow '+(followed[i]?'on':'')+'" onclick="follow('+i+')">'+(followed[i]?'متابَع ✓':'متابعة')+'</span><p>'+v.desc+'</p><small>👁️ '+v.views+' مشاهدة</small></div><div class="actions"><img class="ava" src="'+v.ava+'"><div class="abtn '+(liked[i]?'liked':'')+'" onclick="like('+i+')">❤️<b>'+v.likes+'</b></div><div class="abtn" onclick="showComments('+i+')">💬<b>'+v.comments.length+'</b></div><div class="abtn" onclick="alert(\'تم نسخ الرابط\')">↗️<b>مشاركة</b></div></div></div>'; }); }
+function like(i){ if(!liked[i]){videos[i].likes++;liked[i]=1}else{videos[i].likes--;liked[i]=0} render(); }
+function follow(i){ followed[i]=!followed[i]; render(); }
+function showComments(i){ let n=prompt('التعليقات:\n'+videos[i].comments.join('\n')+'\n\nاكتب تعليقك:'); if(n){videos[i].comments.push(n); render();} }
+function showPage(id){ ['homePage','searchPage','uploadPage','inboxPage','profilePage'].forEach(p=>document.getElementById(p).style.display='none'); if(id=='homePage') document.getElementById('homePage').style.display='block'; else document.getElementById(id).style.display='block'; }
+function goHome(){ ['searchPage','uploadPage','inboxPage','profilePage'].forEach(p=>document.getElementById(p).style.display='none'); document.getElementById('homePage').style.display='block'; }
+function searchV(q){ let r=videos.filter(v=>v.desc.includes(q)||v.user.includes(q)); document.getElementById('searchRes').innerHTML=r.map(v=>'<div class="card" onclick="goHome()"><img src="'+v.img+'"><b>'+v.user+'</b><br>'+v.desc+'</div>').join('')||'<p>ما لقينا شي</p>'; }
+function publish(){ let cap=document.getElementById('capIn').value||'فيديو جديد 🔥'; let name=document.getElementById('userIn').value||'انت'; let f=document.getElementById('fileIn').files[0]; if(!f){alert('اختار فيديو اول 📸');return;} let url=URL.createObjectURL(f); videos.unshift({user:'@'+name,ava:'https://i.pravatar.cc/100?img=12',img:url,desc:cap,likes:0,comments:[],views:'1'}); render(); alert('تم النشر 🚀'); goHome(); }
+render();
+</script></body></html>
