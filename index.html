@@ -8,58 +8,72 @@
 <link rel="apple-touch-icon" href="logo.png">
 <meta property="og:image" content="https://hemott645-sys.github.io/Sham-Talk/logo.png">
 <meta property="og:title" content="Sham Talk - شام توك 🇸🇾">
-<meta property="og:description" content="تيك توك الشام - فيديوهات شامية 🔥">
+<meta property="og:description" content="تيك توك الشام 🔥">
 <meta name="theme-color" content="#000000">
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:system-ui, sans-serif; }
-body { background:#000; color:#fff; overflow:hidden; }
-header { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:center; gap:10px; padding:10px; background:linear-gradient(to bottom, rgba(0,0,0,.8), transparent); }
-header img { width:44px; height:44px; border-radius:12px; object-fit:cover; border:2px solid #fff; }
-header b { font-size:20px; }
-header span { color:#25F4EE; font-size:14px; display:block; text-align:center; }
-#feed { height:100dvh; overflow-y:scroll; scroll-snap-type:y mandatory; }
-.video-box { height:100dvh; scroll-snap-align:start; position:relative; display:flex; align-items:center; justify-content:center; background:#111; }
-.video-box video { width:100%; height:100%; object-fit:cover; }
-.info { position:absolute; bottom:90px; right:12px; left:70px; z-index:10; }
-.info h3 { font-size:18px; }
-.info p { font-size:14px; opacity:.9; margin-top:4px; }
-.actions { position:absolute; left:10px; bottom:110px; display:flex; flex-direction:column; gap:18px; align-items:center; z-index:10; }
-.actions button { width:50px; height:50px; border-radius:50%; border:none; background:rgba(255,255,255,.15); color:#fff; font-size:22px; }
-.actions span { font-size:12px; }
-nav { position:fixed; bottom:0; left:0; right:0; display:flex; justify-content:space-around; background:#000; padding:12px 0 18px; border-top:1px solid #222; z-index:100; }
-nav button { background:none; border:none; color:#fff; font-size:14px; }
-nav button.active { color:#FE2C55; font-weight:bold; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent)}
+.top .logo{display:flex;align-items:center;gap:8px}
+.top .logo img{width:38px;height:38px;border-radius:10px;object-fit:cover;border:1.5px solid #fff;background:#fff}
+.top .logo b{font-size:17px;line-height:1}
+.top .logo span{font-size:11px;color:#25F4EE}
+.tabs{display:flex;gap:18px;font-size:16px;font-weight:600}
+.tabs .active{border-bottom:2.5px solid #fff;padding-bottom:3px}
+.tabs .off{opacity:.6}
+.live{font-size:12px;background:#FE2C55;padding:5px 9px;border-radius:20px;font-weight:bold}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.post{height:100dvh;scroll-snap-align:start;position:relative;background:#111;overflow:hidden}
+.post video{width:100%;height:100%;object-fit:cover;display:block}
+.gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 35%,rgba(0,0,0,.25) 100%);pointer-events:none}
+.user{position:absolute;bottom:95px;right:12px;left:78px;z-index:10}
+.user .row{display:flex;align-items:center;gap:9px}
+.user .avatar{width:42px;height:42px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff}
+.user h3{font-size:16px}
+.user p{font-size:13px;color:#ddd;margin-top:2px}
+.follow{margin-top:9px;background:#FE2C55;border:none;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold}
+.desc{margin-top:9px;font-size:14px;line-height:1.5}
+.desc b{color:#25F4EE}
+.side{position:absolute;left:10px;bottom:105px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:16px}
+.side .ava{width:48px;height:48px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff}
+.plus{width:20px;height:20px;background:#FE2C55;border-radius:50%;margin-top:-24px;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold}
+.ic{width:48px;height:48px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:none;color:#fff}
+.ic.liked{background:#FE2C55}
+.side span{font-size:12px;font-weight:600;margin-top:-10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:8px 0 16px}
+.bottom button{background:none;border:none;color:#aaa;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom button i{font-size:22px;font-style:normal}
+.bottom button.active{color:#fff}
+.add{width:48px;height:32px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;border:none}
+.add::before{content:'';position:absolute;inset:0;background:#25F4EE;border-radius:8px;transform:translateX(-3px);z-index:-1}
+.add::after{content:'';position:absolute;inset:0;background:#FE2C55;border-radius:8px;transform:translateX(3px);z-index:-2}
+.add b{color:#000;font-size:22px}
 </style>
 </head>
 <body>
-<header>
-<img src="logo.png" alt="Sham Talk">
-<div><b>Sham Talk</b><span>شام توك 🇸🇾</span></div>
-</header>
+<div class="top">
+<div class="logo"><img src="logo.png"><div><b>Sham Talk</b><br><span>شام توك 🇸🇾</span></div></div>
+<div class="tabs"><span class="off">متابعة</span><span class="active">لك</span></div>
+<div class="live">🔴 LIVE</div>
+</div>
 <div id="feed">
-<div class="video-box">
-<video src="https://cdn.coverr.co/videos/coverr-dancing-in-the-street-1577/1080p.mp4" autoplay muted loop playsinline></video>
-<div class="info"><h3>@sham.talk 🇸🇾</h3><p>أهلا فيك بـ شام توك 🔥 #سوريا #شام</p></div>
-<div class="actions"><button onclick="like(this)">❤️</button><span>1.2K</span><button>💬</button><span>340</span><button>↗️</button><span>120</span></div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" autoplay muted loop playsinline preload="auto"></video><div class="gradient"></div><div class="user"><div class="row"><img class="avatar" src="logo.png"><h3>@sham.talk 🇸🇾</h3></div><button class="follow" onclick="this.textContent='تمت المتابعة ✓';this.style.background='#333'">متابعة</button><div class="desc">أهلا فيك بـ شام توك 🔥🔥 <b>#سوريا #شام #دمشق</b></div><p>🎵 الصوت الأصلي - Sham Talk</p></div><div class="side"><img class="ava" src="logo.png"><div class="plus">+</div><button class="ic" onclick="this.classList.toggle('liked')">❤️</button><span>12.4K</span><button class="ic">💬</button><span>1.2K</span><button class="ic">🔖</button><span>890</span><button class="ic">↗️</button><span>340</span></div></div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" muted loop playsinline preload="auto"></video><div class="gradient"></div><div class="user"><div class="row"><img class="avatar" src="logo.png"><h3>@damascus 🇸🇾</h3></div><button class="follow" onclick="this.textContent='تمت المتابعة ✓';this.style.background='#333'">متابعة</button><div class="desc">ياسمين الشام 🤍 قاسيون و الشام القديمة <b>#دمشق</b></div><p>🎵 صوت شامي - دمشق</p></div><div class="side"><img class="ava" src="logo.png"><div class="plus">+</div><button class="ic" onclick="this.classList.toggle('liked')">❤️</button><span>8.9K</span><button class="ic">💬</button><span>980</span><button class="ic">🔖</button><span>540</span><button class="ic">↗️</button><span>210</span></div></div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop playsinline preload="auto"></video><div class="gradient"></div><div class="user"><div class="row"><img class="avatar" src="logo.png"><h3>@halab 🇸🇾</h3></div><button class="follow" onclick="this.textContent='تمت المتابعة ✓';this.style.background='#333'">متابعة</button><div class="desc">حلب الشهباء 🔥 قلعة حلب <b>#حلب</b></div><p>🎵 ترند حلب</p></div><div class="side"><img class="ava" src="logo.png"><div class="plus">+</div><button class="ic" onclick="this.classList.toggle('liked')">❤️</button><span>15K</span><button class="ic">💬</button><span>2.1K</span><button class="ic">🔖</button><span>1.1K</span><button class="ic">↗️</button><span>400</span></div></div>
 </div>
-<div class="video-box">
-<video src="https://cdn.coverr.co/videos/coverr-city-life-at-night-1584/1080p.mp4" muted loop playsinline></video>
-<div class="info"><h3>@damascus 🇸🇾</h3><p>ياسمين الشام 🤍 #دمشق</p></div>
-<div class="actions"><button onclick="like(this)">❤️</button><span>980</span><button>💬</button><span>210</span><button>↗️</button><span>88</span></div>
+<div class="bottom">
+<button class="active"><i>🏠</i>الرئيسية</button>
+<button><i>🔍</i>اكتشف</button>
+<button class="add" onclick="alert('رفع فيديو قريبا 🔥')"><b>+</b></button>
+<button><i>📩</i>الرسائل</button>
+<button><i>👤</i>حسابي</button>
 </div>
-</div>
-<nav>
-<button class="active">🏠 الرئيسية</button>
-<button>🔍 اكتشف</button>
-<button>➕</button>
-<button>📩 الرسائل</button>
-<button>👤 حسابي</button>
-</nav>
 <script>
-function like(btn){ btn.style.background='#FE2C55'; }
-const videos=document.querySelectorAll('video');
-const obs=new IntersectionObserver(e=>{ e.forEach(x=>{ if(x.isIntersecting){ x.target.play(); } else { x.target.pause(); } }) },{threshold:0.6 });
-videos.forEach(v=>obs.observe(v));
+const vids=document.querySelectorAll('video');
+const obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.play()}else{x.target.pause()}})},{threshold:0.6});
+vids.forEach(function(v){obs.observe(v)});
+document.querySelectorAll('.post video').forEach(function(v){v.addEventListener('click',function(){v.muted=!v.muted})});
 </script>
 </body>
 </html>
