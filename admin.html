@@ -7,8 +7,11 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:#0f0f0f;color:#fff;padding:14px;padding-bottom:120px}
 .top{display:flex;justify-content:space-between;align-items:center}.top a{color:#25F4EE;text-decoration:none;font-weight:bold}
-.badge{font-size:11px;font-weight:900;padding:3px 8px;border-radius:20px}
-.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500);color:#000}.b-admin{background:#FE2C55;color:#fff}.b-live{background:#25F4EE;color:#000}.b-mod{background:#8B5CF6;color:#fff}
+.badge{display:inline-flex;gap:4px;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;position:relative;overflow:hidden;animation:badgePulse 1.8s infinite}
+@keyframes badgePulse{0%{transform:scale(1)}50%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:scale(1)}}
+.badge::after{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.2s infinite}
+@keyframes shine{0%{left:-60%}100%{left:130%}}
+.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700);background-size:200% 100%;color:#000;box-shadow:0 0 12px #FFD700,0 0 25px #FFA500}.b-admin{background:linear-gradient(90deg,#FE2C55,#FF5C7A);color:#fff;box-shadow:0 0 12px #FE2C55}.b-live{background:linear-gradient(90deg,#25F4EE,#00CFFF);color:#000;box-shadow:0 0 12px #25F4EE}.b-mod{background:linear-gradient(90deg,#8B5CF6,#C084FC);color:#fff;box-shadow:0 0 12px #8B5CF6}
 .tabs{display:flex;gap:7px;margin-top:14px;overflow-x:auto}.tabs button{background:#222;border:none;color:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap}.tabs button.active{background:#FE2C55}
 .box{background:#161616;padding:12px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.box img{width:52px;height:52px;border-radius:50%;background:#fff}
 .box .txt{flex:1}.box small{color:#aaa}
@@ -23,23 +26,20 @@ input,select,textarea{width:100%;background:#222;border:1px solid #333;color:#ff
 <body>
 <div class="top"><h1>👑 تفعيل الموظفين بالـ ID</h1><a href="index.html">← التطبيق</a></div>
 <p>المدير العام <span class="badge b-owner">👑 مالك</span> - انت بتفعّل حساب الموظف بالـ ID تبعو</p>
-
 <div class="tabs">
 <button id="t-activate" class="active" onclick="show('activate')">✅ تفعيل حساب - توظيف</button>
 <button id="t-team" onclick="show('team')">👥 الموظفين المفعّلين</button>
 </div>
-
 <div id="sec-activate">
 <h3 style="margin-top:12px">✅ تفعيل حساب موظف - بعد الاختبار</h3>
-<p style="color:#aaa;font-size:13px">1- اختبرت الشخص و طلع ملائم؟ 2- خد الـ ID تبع حسابو 3- فعّلو هون</p>
-<input id="aId" placeholder="🆔 ID حساب الموظف - مثال: 123456 - خدها من ملفو">
+<input id="aId" placeholder="🆔 ID حساب الموظف - مثال: 123456">
 <input id="aName" placeholder="اسم الموظف - مثال: محمد علي">
 <select id="aRole" onchange="changeRole()">
 <option value="admin">🛡️ ادمن - Admin</option>
 <option value="live">👁️ مراقب بثوث رسمي</option>
 <option value="mod">📝 مراقب محتوى</option>
 </select>
-<div class="perm"><b>🛡️ المميزات - اختارها قبل التوظيف - بس هاي رح تطلعلو:</b>
+<div class="perm"><b>🛡️ المميزات - اختارها قبل التوظيف:</b>
 <label>🗑️ حذف فيديو <input type="checkbox" id="p_delVideo" checked></label>
 <label>🚫 حظر مستخدم <input type="checkbox" id="p_ban" checked></label>
 <label>💬 حذف تعليق <input type="checkbox" id="p_delComment" checked></label>
@@ -49,13 +49,11 @@ input,select,textarea{width:100%;background:#222;border:1px solid #333;color:#ff
 <label>🚨 مراجعة البلاغات <input type="checkbox" id="p_reports" checked></label>
 <label>📌 تثبيت فيديو <input type="checkbox" id="p_pin" checked></label>
 </div>
-<textarea id="aMsg" rows="2" placeholder="رسالة التوظيف - مثال: مبروك تم قبولك ادمن بشام توك 🔥"></textarea>
+<textarea id="aMsg" rows="2" placeholder="رسالة التوظيف - مثال: مبروك تم قبولك ادمن 🔥"></textarea>
 <button class="btn" onclick="activate()">✅ تفعيل الحساب + إرسال إشعار التوظيف</button>
 <p id="msg" style="color:#25F4EE;margin-top:8px"></p>
 </div>
-
 <div id="sec-team" class="hidden"><h3 style="margin-top:12px">👥 الموظفين المفعّلين</h3><div id="teamList"></div></div>
-
 <script>
 function show(s){['activate','team'].forEach(function(x){document.getElementById('sec-'+x).classList.add('hidden');document.getElementById('t-'+x).classList.remove('active')});document.getElementById('sec-'+s).classList.remove('hidden');document.getElementById('t-'+s).classList.add('active')}
 function getStaff(){try{return JSON.parse(localStorage.getItem('sham_staff')||'[]')}catch(e){return[]}}
@@ -63,15 +61,15 @@ function saveStaff(s){localStorage.setItem('sham_staff',JSON.stringify(s))}
 function getNotifs(){try{return JSON.parse(localStorage.getItem('sham_notifs')||'[]')}catch(e){return[]}}
 function changeRole(){let r=document.getElementById('aRole').value;let ids=['p_delVideo','p_ban','p_delComment','p_cutLive','p_watchLive','p_approve','p_reports','p_pin'];ids.forEach(function(id){document.getElementById(id).checked=false});if(r==='admin'){['p_delVideo','p_ban','p_delComment','p_approve','p_reports','p_pin'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='live'){['p_cutLive','p_watchLive','p_reports'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='mod'){['p_delComment','p_approve','p_reports'].forEach(function(id){document.getElementById(id).checked=true})}}
 function activate(){
-let id=document.getElementById('aId').value.trim(); if(!id){alert('اكتب ID حساب الموظف - خدها من ملفو');return}
+let id=document.getElementById('aId').value.trim(); if(!id){alert('اكتب ID حساب الموظف');return}
 let name=document.getElementById('aName').value.trim()||'موظف';
 let role=document.getElementById('aRole').value;
 let roleName=role==='admin'?'ادمن':role==='live'?'مراقب بثوث رسمي':'مراقب محتوى';
 let perms={delVideo:document.getElementById('p_delVideo').checked,ban:document.getElementById('p_ban').checked,delComment:document.getElementById('p_delComment').checked,cutLive:document.getElementById('p_cutLive').checked,watchLive:document.getElementById('p_watchLive').checked,approve:document.getElementById('p_approve').checked,reports:document.getElementById('p_reports').checked,pin:document.getElementById('p_pin').checked};
 let staff=getStaff(); staff=staff.filter(function(s){return s.id!==id}); staff.push({id:id,name:name,role:role,perms:perms,active:true}); saveStaff(staff);
 let notifs=getNotifs(); notifs.push({id:id,title:'🎉 تم توظيفك!',text:document.getElementById('aMsg').value||('مبروك '+name+' تم توظيفك '+roleName+' في Sham Talk 🔥 فوت على حسابك - صارت عندك أيقونة مركز الادمن'),role:roleName,time:new Date().toLocaleString('ar')}); localStorage.setItem('sham_notifs',JSON.stringify(notifs));
-document.getElementById('msg').textContent='تم تفعيل ID '+id+' ✅ صار '+roleName+' - وصلو إشعار التوظيف';
-alert('تم تفعيل '+name+' ✅\nID: '+id+'\nالمنصب: '+roleName+'\n\nهلق هو لما يفوت على حسابو - رح يوصلو إشعار التوظيف و تطلعلو أيقونة مركز الادمن');
+document.getElementById('msg').textContent='تم تفعيل ID '+id+' ✅ صار '+roleName;
+alert('تم تفعيل '+name+' ✅\nID: '+id+'\nالمنصب: '+roleName+'\nهلق هو لما يفوت على حسابو - رح يوصلو اشعار و تطلعلو أيقونة مركز الادمن');
 renderTeam(); show('team');
 }
 function renderTeam(){
@@ -83,7 +81,7 @@ html+='<div class="box"><img src="logo.png"><div class="txt"><b>'+s.name+'</b> <
 });
 document.getElementById('teamList').innerHTML=html;
 }
-function removeStaff(i){if(!confirm('تلغي تفعيلو؟ رح تختفي أيقونة مركز الادمن من حسابو'))return; let s=getStaff(); let removed=s.splice(i,1)[0]; saveStaff(s); let n=getNotifs(); n.push({id:removed.id,title:'تم إلغاء تفعيلك',text:'تم إلغاء تفعيل حسابك من فريق Sham Talk',role:'',time:''}); localStorage.setItem('sham_notifs',JSON.stringify(n)); renderTeam(); alert('تم إلغاء التفعيل 🚫')}
+function removeStaff(i){if(!confirm('تلغي تفعيلو؟'))return; let s=getStaff(); let removed=s.splice(i,1)[0]; saveStaff(s); let n=getNotifs(); n.push({id:removed.id,title:'تم إلغاء تفعيلك',text:'تم إلغاء تفعيل حسابك من فريق Sham Talk',role:'',time:''}); localStorage.setItem('sham_notifs',JSON.stringify(n)); renderTeam(); alert('تم إلغاء التفعيل 🚫')}
 renderTeam();
 </script>
 </body>
