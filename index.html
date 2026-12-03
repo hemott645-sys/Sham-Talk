@@ -1,150 +1,203 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Sham Talk 🇸🇾</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيقي</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#000;color:#fff;overflow:hidden}
-.page{display:none;height:100dvh}.page.active{display:block}
-.top{position:absolute;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;padding:14px 14px 0;background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent)}
-.tabs{display:flex;gap:22px;font-weight:700}.tabs span{opacity:.7}.tabs .active{opacity:1;border-bottom:3px solid #fff}
-.live{font-weight:900;border:2px solid #fff;border-radius:6px;padding:2px 5px;background:none;color:#fff}
-#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
-.post{height:100dvh;scroll-snap-align:start;position:relative;background:#111;overflow:hidden}
-.post video{width:100%;height:100%;object-fit:cover}
-.gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 35%);pointer-events:none}
-.side{position:absolute;left:12px;bottom:150px;z-index:10;display:flex;flex-direction:column;align-items:center}
-.ava{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff}
-.sbtn{background:none;border:none;color:#fff;font-size:34px;margin-top:12px}.sbtn small{display:block;font-size:14px}
-.bottom-info{position:absolute;bottom:105px;right:12px;left:80px;z-index:10;text-align:right}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;position:relative;overflow:hidden;animation:badgePulse 1.8s infinite}
-@keyframes badgePulse{0%{transform:scale(1)}50%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:scale(1)}}
-.badge::after{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.2s infinite}
-@keyframes shine{0%{left:-60%}100%{left:130%}}
-.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700);background-size:200% 100%;color:#000;box-shadow:0 0 12px #FFD700,0 0 25px #FFA500;animation:badgePulse 1.5s infinite,goldMove 2s linear infinite}
-@keyframes goldMove{0%{background-position:0% 0}100%{background-position:200% 0}}
-.b-admin{background:linear-gradient(90deg,#FE2C55,#FF5C7A);color:#fff;box-shadow:0 0 12px #FE2C55,0 0 25px #FE2C55}
-.b-live{background:linear-gradient(90deg,#25F4EE,#00CFFF);color:#000;box-shadow:0 0 12px #25F4EE,0 0 25px #25F4EE}
-.b-mod{background:linear-gradient(90deg,#8B5CF6,#C084FC);color:#fff;box-shadow:0 0 12px #8B5CF6,0 0 25px #8B5CF6}
-.ava-owner{border:3px solid #FFD700!important;box-shadow:0 0 0 2px #FFD700,0 0 18px #FFD700!important;animation:avaGlow 1.5s infinite}
-.ava-admin{border:3px solid #FE2C55!important;box-shadow:0 0 0 2px #FE2C55,0 0 18px #FE2C55!important;animation:avaGlowRed 1.4s infinite}
-.ava-live{border:3px solid #25F4EE!important;box-shadow:0 0 0 2px #25F4EE,0 0 18px #25F4EE!important;animation:avaGlowCyan 1.2s infinite}
-.ava-mod{border:3px solid #8B5CF6!important;box-shadow:0 0 0 2px #8B5CF6,0 0 18px #8B5CF6!important}
-@keyframes avaGlow{0%{box-shadow:0 0 0 2px #FFD700,0 0 12px #FFD700}50%{box-shadow:0 0 0 2px #FFD700,0 0 28px #FFD700}100%{box-shadow:0 0 0 2px #FFD700,0 0 12px #FFD700}}
-@keyframes avaGlowRed{0%{box-shadow:0 0 0 2px #FE2C55,0 0 10px #FE2C55}50%{box-shadow:0 0 0 2px #FE2C55,0 0 26px #FE2C55}100%{box-shadow:0 0 0 2px #FE2C55,0 0 10px #FE2C55}}
-@keyframes avaGlowCyan{0%{box-shadow:0 0 0 2px #25F4EE,0 0 10px #25F4EE}50%{box-shadow:0 0 0 2px #25F4EE,0 0 26px #25F4EE}100%{box-shadow:0 0 0 2px #25F4EE,0 0 10px #25F4EE}}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:200;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:8px 2px 18px}
-.bottom button{background:none;border:none;color:#888;font-size:11px;display:flex;flex-direction:column;align-items:center}.bottom button.active{color:#fff}.bottom button i{font-size:24px;font-style:normal}
-.add{width:46px;height:30px;background:#fff!important;border-radius:8px}.add b{color:#000;font-size:22px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:300;background:#161616;border-radius:18px 18px 0 0;padding:14px;max-height:75dvh;overflow-y:auto;display:none}.sheet.show{display:block}
-.sheet .close{float:left;background:#333;border:none;color:#fff;width:30px;height:30px;border-radius:50%}
-.sheet input,.sheet select{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin-top:8px}
-.sheet .btn{width:100%;background:#FE2C55;border:none;color:#fff;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
-.center{padding:18px;padding-bottom:110px;overflow-y:auto;height:100dvh}
-.card{background:#161616;padding:12px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:50px;height:50px;border-radius:50%}
-.adminCenter{background:linear-gradient(135deg,#FE2C55,#8B00FF);padding:14px;border-radius:14px;margin-top:12px;text-align:center}
-.adminCenter button{background:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;margin-top:8px}
-.permBtn{background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;width:100%;margin-top:8px;text-align:right}
-.notif{background:#1a2a1a;border:1px solid #25F4EE;padding:12px;border-radius:12px;margin-top:10px;text-align:right}
-.reportBtn{position:absolute;top:70px;left:12px;z-index:11;background:rgba(0,0,0,.6);border:1px solid #FE2C55;color:#fff;padding:7px 10px;border-radius:20px;font-size:12px}
-.reportCard{background:#2a1215;border:1px solid #FE2C55;padding:12px;border-radius:12px;margin-top:10px;text-align:right}
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#0f0f0f;color:#fff;padding-bottom:80px}
+.top{padding:16px;text-align:center;font-weight:bold;font-size:20px;background:#1a1a1a;position:sticky;top:0;z-index:10}
+.feed{padding:14px;display:flex;flex-direction:column;gap:14px}
+.post{background:#1a1a1a;border-radius:16px;padding:14px}
+.post img{width:100%;border-radius:12px;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333}
+.bottom div{cursor:pointer;font-size:22px;text-align:center}
+.bottom small{display:block;font-size:11px;color:#aaa}
+.page{display:none;padding:16px}
+.page.active{display:block}
+.card{background:#1a1a1a;border-radius:20px;padding:24px;text-align:center}
+.avatar-wrap{position:relative;width:120px;height:120px;margin:0 auto}
+.avatar-wrap img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #333}
+.edit-pic{position:absolute;top:2px;left:2px;background:#ff2d55;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;border:2px solid #fff}
+.name-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.name-row h2{margin:0;font-size:24px}
+.edit-name{background:#2a2a2a;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.id-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:14px;color:#ccc}
+.badge{background:linear-gradient(45deg,#ff9a00,#ff2d55);color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.badge.owner{background:linear-gradient(45deg,#ffd700,#ff9a00,#ffd700);color:#000;animation:glow 1.2s infinite alternate;box-shadow:0 0 15px #ffd700}
+@keyframes glow{from{box-shadow:0 0 5px #ffd700;transform:scale(1)}to{box-shadow:0 0 25px #ffd700,0 0 40px #ff9a00;transform:scale(1.05)}}
+.owner-id{font-weight:bold;color:#ffd700;animation:glowText 1.2s infinite alternate}
+@keyframes glowText{from{text-shadow:0 0 5px #ffd700}to{text-shadow:0 0 20px #ffd700,0 0 30px #ff9a00}}
+.stats{display:flex;justify-content:center;gap:16px;margin-top:16px}
+.stat{background:#222;padding:10px 18px;border-radius:14px;font-size:17px;font-weight:bold}
+.stat span{font-size:19px}
+.btn{background:#ff2d55;color:#fff;border:none;padding:12px;border-radius:12px;width:100%;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
+.btn2{background:#2a2a2a;color:#fff;border:none;padding:10px;border-radius:12px;width:100%;margin-top:8px;cursor:pointer}
+input,select{width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px;font-size:15px;text-align:center;background:#222;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:99}
+.modal-box{background:#222;padding:20px;border-radius:16px;width:88%;max-width:320px;text-align:center}
+.owner-panel{background:#111;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:16px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div id="p-home" class="page active">
-<div class="top"><button class="live" onclick="go('live')">📺 LIVE</button><div class="tabs"><span>أتابعهم</span><span class="active">لك</span></div><button style="background:none;border:none;font-size:24px">🔍</button></div>
-<div id="feed">
-<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" autoplay muted loop playsinline></video><div class="gradient"></div><button class="reportBtn" onclick="openReport('فيديو المدير العام')">🚨 بلاغ</button><div class="side"><img class="ava ava-owner" src="logo.png"><button class="sbtn">♥<small>92</small></button><button class="sbtn">💬<small>10</small></button></div><div class="bottom-info"><span class="badge b-owner">👑 مالك التطبيق</span><b> المدير العام ✔️</b></div></div>
-<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" muted loop playsinline></video><div class="gradient"></div><button class="reportBtn" onclick="openReport('فيديو أحمد - ادمن')">🚨 بلاغ</button><div class="side"><img class="ava ava-admin" src="logo.png"><button class="sbtn">♥<small>245</small></button><button class="sbtn">💬<small>32</small></button></div><div class="bottom-info"><span class="badge b-admin">🛡️ ADMIN</span><b> أحمد - ادمن ✔️</b></div></div>
-<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop playsinline></video><div class="gradient"></div><button class="reportBtn" onclick="openReport('فيديو سارة - مراقبة')">🚨 بلاغ</button><div class="side"><img class="ava ava-live" src="logo.png"><button class="sbtn">♥<small>1.2K</small></button><button class="sbtn">💬<small>88</small></button></div><div class="bottom-info"><span class="badge b-live">👁️ مراقب LIVE رسمي</span><b> سارة - مراقبة ✔️</b></div></div>
-</div></div>
-<div id="p-profile" class="page"><div class="center" style="text-align:center">
-<img id="myAva" class="ava" style="width:90px;height:90px" src="logo.png">
-<h2 id="myName">حسابي</h2><div id="myBadge"></div><p id="myId" style="color:#aaa">🆔 ID: غير مسجل</p>
-<div id="notifArea"></div>
-<div id="adminCenterArea"></div>
-<div id="loginArea" style="margin-top:14px;text-align:right">
-<input id="loginId" placeholder="🆔 اكتب ID حسابك هون">
-<button class="sheet btn" onclick="enterById()">دخول لحسابي ✅</button>
-<button class="sheet btn" style="background:#222" onclick="logout()">خروج</button>
+
+<div class="top">تطبيقي 🔥</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="homePage" class="page active">
+  <div class="feed">
+    <div class="post"><b>ابراهيم 🛡️ ADMIN</b><br><small>ID: 1 • ⭐ 0 🔥 0</small><p>اهلا بالكل 🔥</p><img src="https://via.placeholder.com/400x220"></div>
+    <div class="post"><b>احمد</b><br><small>ID: 847392 • ⭐ 0 🔥 0</small><p>فيديو جديد ✨</p><img src="https://via.placeholder.com/400x220"></div>
+  </div>
 </div>
-</div></div>
-<div id="p-live" class="page"><div class="center" style="text-align:center"><h2>🔴 بث مباشر</h2><div style="background:#FE2C55;padding:30px;border-radius:16px;margin-top:14px">🔴 بث شام توك<div id="liveActions" style="margin-top:12px"></div></div><button style="width:100%;background:#222;border:none;color:#fff;padding:13px;border-radius:10px;margin-top:10px" onclick="go('home')">رجوع</button></div></div>
-<div id="p-inbox" class="page"><div class="center"><h2>💬 الوارد - الإشعارات</h2><div id="inboxList"></div></div></div>
-<div id="p-friends" class="page"><div class="center"><h2>👥 الأصدقاء</h2><div class="card"><img class="ava ava-admin" src="logo.png"><div><b>أحمد</b> <span class="badge b-admin">🛡️ ADMIN</span></div></div></div></div>
-<div id="reportSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3>🚨 بلاغ - <span id="reportTarget"></span></h3><p style="color:#aaa">ليش عم تبلغ؟ اختار السبب</p><select id="reportReason"><option>سب و شتم</option><option>محتوى غير مناسب</option><option>تحرش</option><option>عنف</option><option>احتيال / نصب</option><option>محتوى جنسي</option><option>غيره</option></select><input id="reportNote" placeholder="اكتب تفاصيل - اختياري"><button class="btn" onclick="sendReport()">إرسال البلاغ 🚨</button></div>
-<div id="adminSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h2 id="adminTitle">🛡️ مركز الادمن</h2><p id="adminSub" style="color:#aaa"></p><div id="adminPerms"></div><h3 style="margin-top:14px">🚨 البلاغات الواصلة - <span id="reportCount">0</span></h3><div id="reportList"></div></div>
-<div class="bottom"><button class="active" onclick="go('home')"><i>🏠</i>الرئيسية</button><button onclick="go('friends')"><i>👥</i>الأصدقاء</button><button class="add" onclick="alert('رفع فيديو')"><b>+</b></button><button onclick="go('inbox')"><i>💬</i>الوارد</button><button onclick="go('profile')"><i>👤</i>حسابي</button></div>
+
+<!-- صفحة حسابي -->
+<div id="myPage" class="page">
+  <div class="card">
+    <div class="avatar-wrap">
+      <img id="avatarImg" src="https://via.placeholder.com/120">
+      <div class="edit-pic" onclick="document.getElementById('fileInput').click()">✏️</div>
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="changePic(event)">
+    </div>
+    <div class="name-row">
+      <h2 id="userName">ابراهيم</h2>
+      <div class="edit-name" onclick="openNameModal()">✏️</div>
+    </div>
+    <div class="id-row">
+      <span id="userId">ID: 847392</span>
+      <span id="userBadge" class="badge">🛡️ ADMIN</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>⭐</span> <b id="levelNum">0</b></div>
+      <div class="stat"><span>🔥</span> <b id="charmNum">0</b></div>
+    </div>
+    <button class="btn" onclick="openOwnerCode()">لوحة الأونر 🔑</button>
+    <p style="color:#888;font-size:12px">الادمن و المراقبة - جوا حسابي</p>
+    <div id="adminTools" class="hidden">
+      <h3>🛡️ أدوات المراقبة</h3>
+      <button class="btn2" onclick="alert('البلاغات: لا يوجد بلاغ جديد')">📩 البلاغات</button>
+      <button class="btn2" onclick="alert('تم حذف الفيديو المخالف')">🗑️ حذف فيديو مخالف</button>
+    </div>
+    <!-- لوحة الاونر - برا التطبيق - بالكود -->
+    <div id="ownerPanel" class="owner-panel hidden">
+      <h3>👑 لوحة المالك - الأونر</h3>
+      <p style="font-size:13px;color:#ffd700">انت المالك - كل الصلاحيات عندك</p>
+      <input id="targetOldId" placeholder="ID الحالي تبع الشخص - مثلا 847392">
+      <input id="newSpecialId" placeholder="ID المميز الجديد - مثلا 7">
+      <button class="btn" onclick="sendSpecialId()">🎁 ارسال ID مميز</button>
+      <input id="makeAdminId" placeholder="ID الشخص - لتعيينو ادمن">
+      <button class="btn2" onclick="makeAdmin()">🛡️ تعيين ادمن</button>
+      <p id="ownerMsg" style="color:#0f0"></p>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div onclick="showPage('homePage')">🏠<small>الرئيسية</small></div>
+  <div onclick="showPage('myPage')">👤<small>حسابي</small></div>
+</div>
+
+<div class="modal" id="nameModal">
+  <div class="modal-box">
+    <h3>غير الاسم</h3>
+    <input id="newNameInput" placeholder="الاسم الجديد">
+    <button class="btn" onclick="saveName()">حفظ ✅</button>
+  </div>
+</div>
+
 <script>
-function go(p){['home','friends','inbox','profile','live'].forEach(function(x){document.getElementById('p-'+x).classList.remove('active')});document.getElementById('p-'+p).classList.add('active');hideSheets()}
-function hideSheets(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('show')})}
-function openReport(t){document.getElementById('reportTarget').textContent=t;document.getElementById('reportSheet').classList.add('show')}
-function sendReport(){
-var t=document.getElementById('reportTarget').textContent;
-var r=document.getElementById('reportReason').value;
-var n=document.getElementById('reportNote').value;
-var reps=JSON.parse(localStorage.getItem('sham_reports')||'[]');
-reps.push({target:t,reason:r,note:n,time:new Date().toLocaleString('ar'),status:'جديد'});
-localStorage.setItem('sham_reports',JSON.stringify(reps));
-hideSheets(); alert('تم إرسال البلاغ ✅ وصل للمراقبين و الادمن');
+// ===== بيانات المستخدم =====
+let myData = JSON.parse(localStorage.getItem('myData') || '{}');
+// اذا مستخدم جديد - ID عشوائي
+if(!myData.id){
+  myData = {
+    name: 'ابراهيم',
+    id: Math.floor(100000 + Math.random()*900000).toString(),
+    level: 0,
+    charm: 0,
+    role: 'admin', // غيرها لـ user اذا مستخدم عادي - و owner اذا انت المالك
+    pic: 'https://via.placeholder.com/120'
+  };
+  localStorage.setItem('myData', JSON.stringify(myData));
 }
-function enterById(){
-var id=document.getElementById('loginId').value.trim(); if(!id){alert('اكتب ID حسابك');return}
-localStorage.setItem('sham_myId',id);
-var staff=JSON.parse(localStorage.getItem('sham_staff')||'[]');
-var me=staff.find(function(s){return s.id===id});
-if(me){localStorage.setItem('sham_current',JSON.stringify(me)); alert('أهلا '+me.name+' ✅')} else {localStorage.removeItem('sham_current'); alert('فوتت بحسابك - لسا ما تم تفعيلك')}
-renderMe();
+function render(){
+  document.getElementById('userName').innerText = myData.name;
+  document.getElementById('avatarImg').src = myData.pic;
+  document.getElementById('levelNum').innerText = myData.level;
+  document.getElementById('charmNum').innerText = myData.charm;
+  let idEl = document.getElementById('userId');
+  let badge = document.getElementById('userBadge');
+  if(myData.role === 'owner'){
+    idEl.innerHTML = 'ID: <span class="owner-id">0 ✨</span>';
+    badge.innerText = '👑 المالك';
+    badge.className = 'badge owner';
+  } else if(myData.role === 'admin'){
+    idEl.innerText = 'ID: ' + myData.id;
+    badge.innerText = '🛡️ ADMIN';
+    badge.className = 'badge';
+  } else {
+    idEl.innerText = 'ID: ' + myData.id;
+    badge.style.display = 'none';
+  }
+  if(myData.role === 'admin' || myData.role === 'owner'){
+    document.getElementById('adminTools').classList.remove('hidden');
+  }
 }
-function logout(){localStorage.removeItem('sham_myId');localStorage.removeItem('sham_current');renderMe()}
-function renderMe(){
-var myId=localStorage.getItem('sham_myId')||'';
-var cur=JSON.parse(localStorage.getItem('sham_current')||'null');
-document.getElementById('myId').textContent=myId?'🆔 ID: '+myId:'🆔 ID: غير مسجل';
-var notifs=JSON.parse(localStorage.getItem('sham_notifs')||'[]');
-var myNotifs=notifs.filter(function(n){return n.id===myId});
-var nh=''; myNotifs.forEach(function(n){nh+='<div class="notif"><b>'+n.title+'</b><br>'+n.text+'<br><small>'+n.time+'</small></div>'});
-document.getElementById('notifArea').innerHTML=nh;
-document.getElementById('inboxList').innerHTML=nh||'<p style="color:#aaa">ما عندك اشعارات</p>';
-if(!cur){document.getElementById('myName').textContent=myId?'حسابي - '+myId:'حسابي';document.getElementById('myBadge').innerHTML='';document.getElementById('myAva').className='ava';document.getElementById('adminCenterArea').innerHTML='';document.getElementById('liveActions').innerHTML='<p>فوت كموظف مفعّل</p>';return}
-document.getElementById('myName').textContent=cur.name;
-var badge='', ava='ava ';
-if(cur.role==='admin'){badge='<span class="badge b-admin">🛡️ ADMIN - ادمن رسمي</span>';ava+='ava-admin'}
-if(cur.role==='live'){badge='<span class="badge b-live">👁️ مراقب بثوث رسمي</span>';ava+='ava-live'}
-if(cur.role==='mod'){badge='<span class="badge b-mod">📝 مراقب محتوى رسمي</span>';ava+='ava-mod'}
-document.getElementById('myBadge').innerHTML=badge; document.getElementById('myAva').className=ava;
-var reps=JSON.parse(localStorage.getItem('sham_reports')||'[]');
-document.getElementById('adminCenterArea').innerHTML='<div class="adminCenter"><h3>🛡️ مركز الادمن</h3><p>انت مفعّل كـ '+badge+'</p><p>🚨 بلاغات جديدة: '+reps.filter(function(x){return x.status==='جديد'}).length+'</p><button onclick="openAdmin()">دخول مركز الادمن →</button></div>';
-var la='';
-if(cur.perms.cutLive) la+='<button style="background:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;margin:4px" onclick="alert(\'تم قطع البث ✅\')">🔴 قطع البث</button>';
-if(cur.perms.watchLive) la+='<button style="background:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;margin:4px" onclick="alert(\'دخلت كمراقب 👁️\')">👁️ دخول كمراقب</button>';
-document.getElementById('liveActions').innerHTML=la||'<p>ما عندك صلاحيات بث</p>';
+render();
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 }
-function openAdmin(){
-var cur=JSON.parse(localStorage.getItem('sham_current')||'null'); if(!cur)return;
-document.getElementById('adminTitle').textContent='🛡️ مركز الادمن - '+cur.name;
-document.getElementById('adminSub').textContent='هاي المميزات الي اختارها المدير الك';
-var p=cur.perms||{}; var h='';
-if(p.delVideo) h+='<button class="permBtn" onclick="alert(\'تم حذف الفيديو ✅\')">🗑️ حذف فيديو ✅</button>';
-if(p.ban) h+='<button class="permBtn" onclick="alert(\'تم الحظر ✅\')">🚫 حظر مستخدم ✅</button>';
-if(p.delComment) h+='<button class="permBtn" onclick="alert(\'تم حذف التعليق ✅\')">💬 حذف تعليق ✅</button>';
-if(p.cutLive) h+='<button class="permBtn" onclick="alert(\'تم قطع البث ✅\')">🔴 قطع بث ✅</button>';
-if(p.watchLive) h+='<button class="permBtn" onclick="alert(\'دخلت كمراقب 👁️\')">👁️ دخول كمراقب ✅</button>';
-if(p.approve) h+='<button class="permBtn" onclick="alert(\'تمت الموافقة ✅\')">✅ موافقة على فيديو ✅</button>';
-document.getElementById('adminPerms').innerHTML=h;
-var reps=JSON.parse(localStorage.getItem('sham_reports')||'[]');
-document.getElementById('reportCount').textContent=reps.filter(function(x){return x.status==='جديد'}).length;
-var rh=''; if(!reps.length) rh='<p style="color:#aaa">ما في بلاغات - الوضع تمام ✅</p>';
-reps.forEach(function(r,i){
-rh+='<div class="reportCard"><b>🚨 بلاغ على: '+r.target+'</b><br>السبب: '+r.reason+'<br>'+(r.note?'تفاصيل: '+r.note+'<br>':'')+'<small>'+r.time+' - الحالة: '+r.status+'</small><br><button style="background:#FE2C55;border:none;color:#fff;padding:8px 10px;border-radius:8px;margin:4px" onclick="handleReport('+i+',\'حذف الفيديو\')">🗑️ حذف الفيديو</button><button style="background:#333;border:none;color:#fff;padding:8px 10px;border-radius:8px;margin:4px" onclick="handleReport('+i+',\'حظر الشخص\')">🚫 حظر الشخص</button><button style="background:#25F4EE;border:none;padding:8px 10px;border-radius:8px;margin:4px" onclick="handleReport('+i+',\'تم التجاهل\')">تجاهل</button></div>';
-});
-document.getElementById('reportList').innerHTML=rh;
-document.getElementById('adminSheet').classList.add('show');
+function openNameModal(){
+  document.getElementById('nameModal').style.display='flex';
+  document.getElementById('newNameInput').value = myData.name;
 }
-function handleReport(i,action){var reps=JSON.parse(localStorage.getItem('sham_reports')||'[]'); reps[i].status=action; localStorage.setItem('sham_reports',JSON.stringify(reps)); alert('تم: '+action+' ✅'); openAdmin(); renderMe()}
-renderMe();
-const vids=document.querySelectorAll('video');const obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.play();else x.target.pause()})},{threshold:.6});vids.forEach(function(v){obs.observe(v)});
+function saveName(){
+  let n = document.getElementById('newNameInput').value.trim();
+  if(n){ myData.name = n; localStorage.setItem('myData', JSON.stringify(myData)); render(); }
+  document.getElementById('nameModal').style.display='none';
+}
+function changePic(e){
+  let f = e.target.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = function(ev){ myData.pic = ev.target.result; localStorage.setItem('myData', JSON.stringify(myData)); render(); alert('تم تغيير الصورة ✅'); }
+  r.readAsDataURL(f);
+}
+document.getElementById('nameModal').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+
+// ===== لوحة الاونر - بالكود - برا التطبيق =====
+function openOwnerCode(){
+  let code = prompt('اكتب كود الأونر:');
+  if(code === '1234'){ // غير الكود هون - حط كودك السري
+    document.getElementById('ownerPanel').classList.remove('hidden');
+    myData.role = 'owner'; myData.id = '0';
+    localStorage.setItem('myData', JSON.stringify(myData));
+    render();
+    alert('اهلا بالمالك 👑');
+  } else { alert('الكود غلط'); }
+}
+// ===== ارسال ID مميز - من عادي الى مميز =====
+function sendSpecialId(){
+  let oldId = document.getElementById('targetOldId').value.trim();
+  let newId = document.getElementById('newSpecialId').value.trim();
+  if(!oldId || !newId){ alert('اكتب الـ ID القديم و الجديد'); return; }
+  // اذا الشخص هو انت - بيتغير عندك فورا
+  if(oldId === myData.id){
+    myData.id = newId;
+    localStorage.setItem('myData', JSON.stringify(myData));
+    render();
+  }
+  document.getElementById('ownerMsg').innerText = '✅ تم ارسال ID مميز: ' + newId + ' للشخص صاحب ID: ' + oldId + ' - و تغير عندو من عادي الى مميز';
+  alert('🎁 تم ارسال ID مميز ' + newId + ' - و تغير عند الشخص');
+}
+function makeAdmin(){
+  let id = document.getElementById('makeAdminId').value.trim();
+  if(!id) return;
+  alert('✅ صار صاحب ID: ' + id + ' ادمن - و طلعتلو شارة 🛡️ تحت اسمو');
+}
 </script>
 </body>
 </html>
