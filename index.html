@@ -4,112 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Sham Talk - شام توك 🇸🇾</title>
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<meta property="og:image" content="https://hemott645-sys.github.io/Sham-Talk/logo.png">
-<meta name="theme-color" content="#000000">
+<link rel="icon" href="logo.png"><meta name="theme-color" content="#000000">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:#000;color:#fff;overflow:hidden}
-.page{display:none;height:100dvh;overflow:hidden;position:relative}
-.page.active{display:block}
-.top{position:absolute;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 14px 0;background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent)}
-.searchBtn{width:30px;height:30px;background:none;border:none;color:#fff;font-size:24px}
-.tabs{display:flex;gap:22px;font-size:17px;font-weight:700}
-.tabs span{padding-bottom:4px;opacity:.7;cursor:pointer}
-.tabs .active{opacity:1;border-bottom:3px solid #fff}
-.live{font-size:14px;font-weight:900;border:2px solid #fff;border-radius:6px;padding:2px 5px;background:none;color:#fff;cursor:pointer}
+.page{display:none;height:100dvh}.page.active{display:block}
+.top{position:absolute;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;padding:14px 14px 0;background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent)}
+.tabs{display:flex;gap:22px;font-weight:700}.tabs span{opacity:.7;padding-bottom:4px}.tabs .active{opacity:1;border-bottom:3px solid #fff}
+.live{font-weight:900;border:2px solid #fff;border-radius:6px;padding:2px 5px;background:none;color:#fff}
 #feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
-#feed::-webkit-scrollbar{display:none}
 .post{height:100dvh;scroll-snap-align:start;position:relative;background:#111;overflow:hidden}
-.post video{width:100%;height:100%;object-fit:cover;display:block}
-.gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,transparent 35%);pointer-events:none}
+.post video{width:100%;height:100%;object-fit:cover}
+.gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 35%);pointer-events:none}
 .side{position:absolute;left:12px;bottom:150px;z-index:10;display:flex;flex-direction:column;align-items:center}
-.side .ava{width:50px;height:50px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:#fff}
-.plus{width:22px;height:22px;background:#FE2C55;border-radius:50%;margin-top:-12px;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;z-index:2;cursor:pointer;color:#fff}
-.plus.done{background:#25F4EE;color:#000}
-.sbtn{background:none;border:none;color:#fff;font-size:34px;line-height:1;margin-top:14px;cursor:pointer}
-.sbtn small{display:block;font-size:14px;font-weight:600;margin-top:2px}
-.sbtn.on{color:#FE2C55}
-.sbtn.saved{color:#FFC107}
+.ava{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#fff}
+.ava-owner{border:3px solid #FFD700;box-shadow:0 0 0 2px #FFD700,0 0 15px #FFD700}
+.ava-admin{border:3px solid #FE2C55;box-shadow:0 0 0 2px #FE2C55,0 0 12px #FE2C55}
+.ava-live{border:3px solid #25F4EE;box-shadow:0 0 0 2px #25F4EE,0 0 12px #25F4EE}
+.ava-mod{border:3px solid #8B5CF6;box-shadow:0 0 0 2px #8B5CF6,0 0 12px #8B5CF6}
+.plus{width:22px;height:22px;background:#FE2C55;border-radius:50%;margin-top:-12px;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-weight:bold;z-index:2;color:#fff}
+.sbtn{background:none;border:none;color:#fff;font-size:34px;margin-top:12px}.sbtn small{display:block;font-size:14px}.sbtn.on{color:#FE2C55}
 .bottom-info{position:absolute;bottom:105px;right:12px;left:80px;z-index:10;text-align:right}
-.pill{position:absolute;left:12px;bottom:158px;z-index:11;background:#fff;color:#000;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;border:none;cursor:pointer}
-.user-row{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.user-row .bava{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #fff;background:#fff}
-.music{background:rgba(0,0,0,.55);display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:20px;font-size:13px;margin-top:8px;border:none;color:#fff;cursor:pointer}
-.music i{font-style:normal;background:#FFC107;padding:3px 5px;border-radius:6px;color:#000}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:200;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:8px 2px 18px}
-.bottom button{background:none;border:none;color:#888;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
-.bottom button.active{color:#fff}
-.bottom button i{font-size:24px;font-style:normal}
-.dot{position:absolute;top:0;left:18px;width:8px;height:8px;background:#FE2C55;border-radius:50%}
-.add{width:46px;height:30px;background:#fff!important;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;border:none}
-.add::before{content:'';position:absolute;inset:0;background:#25F4EE;border-radius:8px;transform:translateX(-3px);z-index:-1}
-.add::after{content:'';position:absolute;inset:0;background:#FE2C55;border-radius:8px;transform:translateX(3px);z-index:-2}
-.add b{color:#000;font-size:22px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:300;background:#161616;border-radius:18px 18px 0 0;padding:14px;max-height:75dvh;overflow-y:auto;display:none}
-.sheet.show{display:block}
+.pill{position:absolute;left:12px;bottom:158px;z-index:11;background:#fff;color:#000;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;border:none}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;padding:3px 8px;border-radius:20px;margin-right:4px}
+.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500);color:#000}
+.b-admin{background:#FE2C55;color:#fff}
+.b-live{background:#25F4EE;color:#000}
+.b-mod{background:#8B5CF6;color:#fff}
+.b-verified{color:#25F4EE;font-size:14px}
+.user-row{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.music{background:rgba(0,0,0,.55);display:inline-flex;gap:8px;padding:6px 10px;border-radius:20px;font-size:13px;margin-top:8px;border:none;color:#fff}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:200;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:8px 2px 18px}
+.bottom button{background:none;border:none;color:#888;font-size:11px;display:flex;flex-direction:column;align-items:center}.bottom button.active{color:#fff}.bottom button i{font-size:24px;font-style:normal}
+.add{width:46px;height:30px;background:#fff!important;border-radius:8px;position:relative}.add b{color:#000;font-size:22px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:300;background:#161616;border-radius:18px 18px 0 0;padding:14px;max-height:75dvh;overflow-y:auto;display:none}.sheet.show{display:block}
 .sheet .close{float:left;background:#333;border:none;color:#fff;width:30px;height:30px;border-radius:50%}
-.sheet h3{margin-bottom:12px}
-.sheet input,.sheet textarea{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin-top:8px}
+.sheet input{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin-top:8px}
 .sheet .btn{width:100%;background:#FE2C55;border:none;color:#fff;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
-.cmt{display:flex;gap:8px;align-items:flex-start;background:#222;padding:10px;border-radius:10px;margin-top:8px}
-.cmt img{width:32px;height:32px;border-radius:50%}
-.shareRow{display:flex;justify-content:space-around;margin:14px 0}
-.shareRow button{background:#222;border:none;color:#fff;width:60px;height:60px;border-radius:50%;font-size:24px}
+.cmt{display:flex;gap:8px;background:#222;padding:10px;border-radius:10px;margin-top:8px;align-items:flex-start}.cmt img{width:36px;height:36px;border-radius:50%}
 .center{padding:18px;padding-bottom:110px;overflow-y:auto;height:100dvh}
-.center h2{margin:14px 0}
-.card{background:#161616;padding:14px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}
-.card img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#fff}
-.card button{margin-right:auto;background:#FE2C55;border:none;color:#fff;padding:8px 14px;border-radius:20px}
-.card button.done{background:#333}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:12px}
-.grid div{background:#222;height:130px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px}
-.bigBtn{background:#FE2C55;border:none;color:#fff;padding:14px;border-radius:12px;font-weight:bold;width:100%;margin-top:12px}
+.card{background:#161616;padding:12px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:50px;height:50px;border-radius:50%}
 </style>
 </head>
 <body>
 <div id="p-home" class="page active">
-<div class="top"><button class="live" onclick="openLive()">📺 LIVE</button><div class="tabs"><span id="tabFollow" onclick="setTab('follow')">أتابعهم</span><span id="tabFor" class="active" onclick="setTab('for')">لك</span></div><button class="searchBtn" onclick="showSheet('searchSheet')">🔍</button></div>
+<div class="top"><button class="live" onclick="go('live')">📺 LIVE</button><div class="tabs"><span onclick="go('friends')">أتابعهم</span><span class="active">لك</span></div><button style="background:none;border:none;font-size:24px" onclick="showSheet('searchSheet')">🔍</button></div>
 <div id="feed">
-<div class="post" data-name="نجمه"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" autoplay muted loop playsinline preload="auto"></video><div class="gradient"></div><button class="pill" onclick="alert('صديقك - نجمه تتابعك ❤️')">صديقك</button><div class="side"><img class="ava" src="logo.png"><button class="plus" onclick="toggleFollow(this)">+</button><button class="sbtn" onclick="like(this,92)">♥<small>92</small></button><button class="sbtn" onclick="openComments('نجمه')">💬<small>10</small></button><button class="sbtn" onclick="save(this)">🔖<small>3</small></button><button class="sbtn" onclick="share()">➤<small>1</small></button></div><div class="bottom-info"><div class="user-row"><span style="font-weight:700">نجمه 😊🔥💞</span><img class="bava" src="logo.png"></div><button class="music" onclick="alert('🎵 تشغيل الصوت: جرب المؤثر')"><i>✨</i> جرب المؤثر | 2 ▽</button></div></div>
-<div class="post" data-name="شام"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" muted loop playsinline preload="auto"></video><div class="gradient"></div><button class="pill" onclick="alert('صديقك - شام تتابعك ❤️')">صديقك</button><div class="side"><img class="ava" src="logo.png"><button class="plus" onclick="toggleFollow(this)">+</button><button class="sbtn" onclick="like(this,245)">♥<small>245</small></button><button class="sbtn" onclick="openComments('شام')">💬<small>32</small></button><button class="sbtn" onclick="save(this)">🔖<small>12</small></button><button class="sbtn" onclick="share()">➤<small>5</small></button></div><div class="bottom-info"><div class="user-row"><span style="font-weight:700">شام 🇸🇾</span><img class="bava" src="logo.png"></div><button class="music" onclick="alert('🎵 تشغيل الصوت: صوت شامي')"><i>✨</i> جرب المؤثر | 2 ▽</button><div>دمشق 🤍 #سوريا</div></div></div>
-<div class="post" data-name="حلب"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop playsinline preload="auto"></video><div class="gradient"></div><button class="pill" onclick="alert('صديقك - حلب تتابعك ❤️')">صديقك</button><div class="side"><img class="ava" src="logo.png"><button class="plus" onclick="toggleFollow(this)">+</button><button class="sbtn" onclick="like(this,1200)">♥<small>1.2K</small></button><button class="sbtn" onclick="openComments('حلب')">💬<small>88</small></button><button class="sbtn" onclick="save(this)">🔖<small>40</small></button><button class="sbtn" onclick="share()">➤<small>18</small></button></div><div class="bottom-info"><div class="user-row"><span style="font-weight:700">حلب 🔥</span><img class="bava" src="logo.png"></div><button class="music" onclick="alert('🎵 تشغيل الصوت: ترند حلب')"><i>✨</i> جرب المؤثر | 2 ▽</button><div>حلب الشهباء #حلب</div></div></div>
-</div>
-</div>
-<div id="p-friends" class="page"><div class="center"><h2>👥 الأصدقاء</h2><div class="card"><img src="logo.png"><div><b>نجمه</b><br><small>@najmeh - تتابعك</small></div><button onclick="toggleFollowBtn(this)">متابعة</button></div><div class="card"><img src="logo.png"><div><b>شام</b><br><small>@sham - صديقك</small></div><button onclick="toggleFollowBtn(this)">متابعة</button></div><div class="card"><img src="logo.png"><div><b>حلب</b><br><small>@halab - تتابعك</small></div><button onclick="toggleFollowBtn(this)">متابعة</button></div></div></div>
-<div id="p-inbox" class="page"><div class="center"><h2>💬 صندوق الوارد</h2><div class="card" onclick="openComments('نجمه')"><img src="logo.png"><div><b>نجمه</b><br><small>هلااا 🔥 شفت فيديوك</small></div><span>الآن</span></div><div class="card" onclick="openComments('شام')"><img src="logo.png"><div><b>شام</b><br><small>منور شام توك 🇸🇾</small></div><span>2 د</span></div></div></div>
-<div id="p-profile" class="page"><div class="center" style="text-align:center"><img src="logo.png" style="width:90px;height:90px;border-radius:50%;object-fit:cover"><h2>Sham Talk 🇸🇾</h2><p>@sham.talk</p><p style="margin-top:8px"><b>12</b> منشور &nbsp; <b>1.2K</b> متابع &nbsp; <b>340</b> أتابعهم</p><button class="bigBtn" onclick="showSheet('uploadSheet')">+ نشر فيديو جديد</button><button class="bigBtn" style="background:#222" onclick="alert('تم نسخ رابط حسابك ✅')">نسخ رابط حسابي</button><div class="grid"><div>🎬</div><div>🎬</div><div>🎬</div><div>❤️</div><div>🔖</div><div>➕</div></div></div></div>
-<div id="p-live" class="page"><div class="center" style="text-align:center"><h2>🔴 بث مباشر LIVE</h2><div style="background:#FE2C55;padding:40px;border-radius:16px;margin-top:16px"><div style="font-size:50px">🔴</div><b>بث شام توك مباشر</b><p>1200 مشاهد الآن</p></div><button class="bigBtn" onclick="alert('انضممت للبث ❤️')">انضمام للبث</button><button class="bigBtn" style="background:#222" onclick="go('home')">رجوع للرئيسية</button></div></div>
-<div id="searchSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3>🔍 بحث</h3><input id="q" placeholder="دور على نجمه، شام، حلب..." oninput="doSearch()"><div id="searchRes"><div class="card" onclick="go('home')"><img src="logo.png"><div><b>نجمه</b><br><small>92 لايك</small></div></div><div class="card" onclick="go('home')"><img src="logo.png"><div><b>شام</b><br><small>245 لايك</small></div></div><div class="card" onclick="go('home')"><img src="logo.png"><div><b>حلب</b><br><small>1.2K لايك</small></div></div></div></div>
-<div id="commentSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3 id="cTitle">💬 التعليقات</h3><div id="cList"><div class="cmt"><img src="logo.png"><div><b>نجمه</b><br>فيديو نار 🔥🔥</div></div><div class="cmt"><img src="logo.png"><div><b>شام</b><br>منور شام توك 🇸🇾</div></div></div><input id="cInput" placeholder="اكتب تعليق..."><button class="btn" onclick="addComment()">نشر التعليق</button></div>
-<div id="shareSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3>➤ مشاركة</h3><div class="shareRow"><button onclick="alert('تم المشاركة على واتساب ✅')">💚</button><button onclick="alert('تم المشاركة على انستغرام ✅')">📸</button><button onclick="alert('تم المشاركة على فيسبوك ✅')">📘</button><button onclick="alert('تم نسخ الرابط ✅')">🔗</button></div><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('تم نسخ رابط الفيديو ✅')">نسخ رابط الفيديو</button></div>
-<div id="uploadSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3>➕ نشر فيديو جديد</h3><input type="file" accept="video/*" onchange="alert('تم اختيار الفيديو ✅ هلق اكتب وصف و انشر')"><textarea placeholder="اكتب وصف الفيديو... #شام #سوريا"></textarea><button class="btn" onclick="alert('تم نشر فيديوك بنجاح 🔥🔥');hideSheets()">نشر الآن 🔥</button></div>
-<div class="bottom">
-<button id="b-home" class="active" onclick="go('home')"><i>🏠</i>الصفحة الرئيسية</button>
-<button id="b-friends" onclick="go('friends')"><span class="dot"></span><i>👥</i>الأصدقاء</button>
-<button class="add" onclick="showSheet('uploadSheet')"><b>+</b></button>
-<button id="b-inbox" onclick="go('inbox')"><span class="dot"></span><i>💬</i>صندوق الوارد</button>
-<button id="b-profile" onclick="go('profile')"><i>👤</i>الملف الشخصي</button>
-</div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" autoplay muted loop playsinline></video><div class="gradient"></div><button class="pill">صديقك</button><div class="side"><img class="ava ava-owner" src="logo.png"><div class="plus" onclick="alert('تمت المتابعة ✅')">+</div><button class="sbtn" onclick="like(this)">♥<small>92</small></button><button class="sbtn" onclick="openComments('المدير العام')">💬<small>10</small></button><button class="sbtn" onclick="share()">➤<small>1</small></button></div><div class="bottom-info"><div class="user-row"><span class="badge b-owner">👑 مالك التطبيق</span><b>المدير العام</b><span class="b-verified">✔️</span><img class="ava ava-owner" style="width:38px;height:38px" src="logo.png"></div><button class="music">✨ جرب المؤثر | 2 ▽</button></div></div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" muted loop playsinline></video><div class="gradient"></div><button class="pill">صديقك</button><div class="side"><img class="ava ava-admin" src="logo.png"><div class="plus" onclick="alert('تمت المتابعة ✅')">+</div><button class="sbtn" onclick="like(this)">♥<small>245</small></button><button class="sbtn" onclick="openComments('أحمد - ادمن')">💬<small>32</small></button><button class="sbtn" onclick="share()">➤<small>5</small></button></div><div class="bottom-info"><div class="user-row"><span class="badge b-admin">🛡️ ADMIN</span><b>أحمد - ادمن</b><span class="b-verified">✔️</span><img class="ava ava-admin" style="width:38px;height:38px" src="logo.png"></div><button class="music">✨ صوت شامي | 2 ▽</button><div>دمشق 🤍 #سوريا</div></div></div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" muted loop playsinline></video><div class="gradient"></div><button class="pill">صديقك</button><div class="side"><img class="ava ava-live" src="logo.png"><div class="plus" onclick="alert('تمت المتابعة ✅')">+</div><button class="sbtn" onclick="like(this)">♥<small>1.2K</small></button><button class="sbtn" onclick="openComments('سارة - مراقبة بثوث')">💬<small>88</small></button><button class="sbtn" onclick="share()">➤<small>18</small></button></div><div class="bottom-info"><div class="user-row"><span class="badge b-live">👁️ مراقب LIVE رسمي</span><b>سارة - مراقبة بثوث</b><span class="b-verified">✔️</span><img class="ava ava-live" style="width:38px;height:38px" src="logo.png"></div><button class="music">✨ ترند حلب | 2 ▽</button><div>حلب الشهباء #حلب</div></div></div>
+<div class="post"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" muted loop playsinline></video><div class="gradient"></div><div class="side"><img class="ava ava-mod" src="logo.png"><div class="plus" onclick="alert('تمت المتابعة ✅')">+</div><button class="sbtn" onclick="like(this)">♥<small>540</small></button><button class="sbtn" onclick="openComments('عمر - مراقب محتوى')">💬<small>21</small></button><button class="sbtn" onclick="share()">➤<small>9</small></button></div><div class="bottom-info"><div class="user-row"><span class="badge b-mod">📝 مراقب محتوى</span><b>عمر - مراقب</b><span class="b-verified">✔️</span><img class="ava ava-mod" style="width:38px;height:38px" src="logo.png"></div><button class="music">✨ صوت رسمي | 2 ▽</button><div>مراقبة رسمية من فريق Sham Talk</div></div></div>
+</div></div>
+<div id="p-friends" class="page"><div class="center"><h2>👥 الأصدقاء</h2><div class="card"><img class="ava ava-admin" src="logo.png"><div><b>أحمد</b> <span class="badge b-admin">🛡️ ADMIN</span><br><small>@ahmed - ادمن رسمي</small></div></div><div class="card"><img class="ava ava-live" src="logo.png"><div><b>سارة</b> <span class="badge b-live">👁️ مراقب LIVE</span><br><small>@sara - مراقبة بثوث رسمية</small></div></div></div></div>
+<div id="p-inbox" class="page"><div class="center"><h2>💬 الوارد</h2><div class="card" onclick="openComments('أحمد - ادمن')"><img class="ava ava-admin" src="logo.png"><div><b>أحمد</b> <span class="badge b-admin">ADMIN</span><br><small>أهلا فيك بشام توك 🛡️</small></div></div></div></div>
+<div id="p-profile" class="page"><div class="center" style="text-align:center"><img class="ava ava-owner" style="width:90px;height:90px" src="logo.png"><h2>المدير العام <span class="b-verified">✔️</span></h2><span class="badge b-owner">👑 مالك التطبيق - المدير العام</span><p style="margin-top:8px">@sham.talk • 1.2K متابع</p><div style="background:#1a1a1a;padding:12px;border-radius:12px;margin-top:12px;border:1px solid #FFD700">👑 <b>إطار ذهبي رسمي</b><br><small>هذا الحساب هو المالك الرسمي لتطبيق Sham Talk</small></div></div></div>
+<div id="p-live" class="page"><div class="center" style="text-align:center"><h2>🔴 بث مباشر</h2><div style="background:#FE2C55;padding:30px;border-radius:16px;margin-top:14px">🔴 بث شام توك<br>مراقب من: <span class="badge b-live">👁️ سارة - مراقبة LIVE</span></div><button style="width:100%;background:#222;border:none;color:#fff;padding:13px;border-radius:10px;margin-top:10px" onclick="go('home')">رجوع</button></div></div>
+<div id="searchSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3>🔍 بحث</h3><input placeholder="دور على ادمن، مراقب..."><div class="card" onclick="go('home')"><img class="ava ava-owner" src="logo.png"><div><b>المدير العام</b> <span class="badge b-owner">👑 مالك</span></div></div></div>
+<div id="commentSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3 id="cTitle">💬 التعليقات</h3><div id="cList"><div class="cmt"><img class="ava ava-admin" src="logo.png"><div><b>أحمد</b> <span class="badge b-admin">🛡️ ADMIN</span><br>منورين شام توك 🔥</div></div><div class="cmt"><img class="ava ava-live" src="logo.png"><div><b>سارة</b> <span class="badge b-live">👁️ مراقب LIVE</span><br>البث تحت المراقبة الرسمية ✅</div></div></div><input id="cInput" placeholder="اكتب تعليق..."><button class="btn" onclick="addComment()">نشر</button></div>
+<div id="shareSheet" class="sheet"><button class="close" onclick="hideSheets()">✕</button><h3>➤ مشاركة</h3><button class="btn" onclick="alert('تم نسخ الرابط ✅')">نسخ الرابط</button></div>
+<div class="bottom"><button class="active" onclick="go('home')"><i>🏠</i>الرئيسية</button><button onclick="go('friends')"><i>👥</i>الأصدقاء</button><button class="add" onclick="alert('رفع فيديو قريبا')"><b>+</b></button><button onclick="go('inbox')"><i>💬</i>الوارد</button><button onclick="go('profile')"><i>👤</i>الملف</button></div>
 <script>
-function go(p){['home','friends','inbox','profile','live'].forEach(function(x){document.getElementById('p-'+x).classList.remove('active')});document.getElementById('p-'+p).classList.add('active');['home','friends','inbox','profile'].forEach(function(x){var b=document.getElementById('b-'+x);if(b)b.classList.remove('active')});var cur=document.getElementById('b-'+p);if(cur)cur.classList.add('active');hideSheets();window.scrollTo(0,0)}
-function openLive(){go('live')}
-function setTab(t){document.getElementById('tabFor').classList.toggle('active',t==='for');document.getElementById('tabFollow').classList.toggle('active',t==='follow');if(t==='follow'){go('friends')}else{go('home')}}
+function go(p){['home','friends','inbox','profile','live'].forEach(function(x){document.getElementById('p-'+x).classList.remove('active')});document.getElementById('p-'+p).classList.add('active');hideSheets()}
 function showSheet(id){hideSheets();document.getElementById(id).classList.add('show')}
 function hideSheets(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('show')})}
-function like(btn,base){var on=btn.classList.toggle('on');var small=btn.querySelector('small');var n=parseInt(small.textContent)||base;small.textContent=on?(n+1):n}
-function save(btn){btn.classList.toggle('saved');alert(btn.classList.contains('saved')?'تم الحفظ في المفضلة 🔖':'تم إلغاء الحفظ')}
+function like(b){var o=b.classList.toggle('on');var s=b.querySelector('small');var n=parseInt(s.textContent)||0;s.textContent=o?n+1:n}
 function share(){showSheet('shareSheet')}
-function toggleFollow(btn){var d=btn.classList.toggle('done');btn.textContent=d?'✓':' +'.trim();if(d)alert('تمت المتابعة ✅')}
-function toggleFollowBtn(btn){var d=btn.classList.toggle('done');btn.textContent=d?'تمت المتابعة ✓':'متابعة'}
-function openComments(name){document.getElementById('cTitle').textContent='💬 تعليقات '+name;showSheet('commentSheet')}
-function addComment(){var v=document.getElementById('cInput').value;if(!v)return alert('اكتب تعليق أولا');var d=document.createElement('div');d.className='cmt';d.innerHTML='<img src="logo.png"><div><b>أنت</b><br>'+v+'</div>';document.getElementById('cList').appendChild(d);document.getElementById('cInput').value=''}
-function doSearch(){var q=document.getElementById('q').value;var res=document.getElementById('searchRes');if(!q){res.innerHTML='اكتب اسم...';return}res.innerHTML='<div class="card" onclick="go(\'home\')"><img src="logo.png"><div><b>نتيجة: '+q+'</b><br><small>اضغط لفتح الفيديو</small></div></div>'}
-const vids=document.querySelectorAll('video');
-const obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.play()}else{x.target.pause()}})},{threshold:0.6});
-vids.forEach(function(v){obs.observe(v)});
-document.querySelectorAll('.post video').forEach(function(v){v.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted)alert('🔊 الصوت شغال')})});
+function openComments(n){document.getElementById('cTitle').textContent='💬 تعليقات '+n;showSheet('commentSheet')}
+function addComment(){var v=document.getElementById('cInput').value;if(!v)return;var d=document.createElement('div');d.className='cmt';d.innerHTML='<img class="ava" src="logo.png"><div><b>أنت</b><br>'+v+'</div>';document.getElementById('cList').appendChild(d);document.getElementById('cInput').value=''}
+const vids=document.querySelectorAll('video');const obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.play();else x.target.pause()})},{threshold:.6});vids.forEach(function(v){obs.observe(v)});document.querySelectorAll('.post video').forEach(function(v){v.addEventListener('click',function(){v.muted=!v.muted})});
 </script>
 </body>
 </html>
