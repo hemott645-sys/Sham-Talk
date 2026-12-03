@@ -1,126 +1,90 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة تحكم - Sham Talk 👑</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفعيل الموظفين بالـ ID - Sham Talk 👑</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:#0f0f0f;color:#fff;padding:14px;padding-bottom:120px}
 .top{display:flex;justify-content:space-between;align-items:center}.top a{color:#25F4EE;text-decoration:none;font-weight:bold}
 .badge{font-size:11px;font-weight:900;padding:3px 8px;border-radius:20px}
-.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500);color:#000}.b-admin{background:#FE2C55;color:#fff}.b-live{background:#25F4EE;color:#000}.b-mod{background:#8B5CF6;color:#fff}.b-ads{background:#00C853;color:#fff}
+.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500);color:#000}.b-admin{background:#FE2C55;color:#fff}.b-live{background:#25F4EE;color:#000}.b-mod{background:#8B5CF6;color:#fff}
 .tabs{display:flex;gap:7px;margin-top:14px;overflow-x:auto}.tabs button{background:#222;border:none;color:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap}.tabs button.active{background:#FE2C55}
 .box{background:#161616;padding:12px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.box img{width:52px;height:52px;border-radius:50%;background:#fff}
-.ava-owner{border:3px solid #FFD700}.ava-admin{border:3px solid #FE2C55}.ava-live{border:3px solid #25F4EE}.ava-mod{border:3px solid #8B5CF6}
 .box .txt{flex:1}.box small{color:#aaa}
 .btns{display:flex;gap:6px;flex-wrap:wrap}.btns button{border:none;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:bold}
-.del{background:#FE2C55;color:#fff}.pin{background:#FFC107}.ok{background:#25F4EE;color:#000}.ban{background:#333;color:#fff}
+.del{background:#FE2C55;color:#fff}.ok{background:#25F4EE;color:#000}.pin{background:#FFC107}
 input,select,textarea{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin-top:8px}
 .btn{background:#FE2C55;border:none;color:#fff;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px}
-.hidden{display:none}
-.perm{background:#1e1e1e;padding:12px;border-radius:12px;margin-top:10px;border:1px solid #333}
-.perm label{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #222;font-size:14px}
-.perm input{width:22px;height:22px;accent-color:#FE2C55}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;background:#161616;border-radius:10px;overflow:hidden}
-th,td{padding:10px;text-align:center;border-bottom:1px solid #222}th{background:#222}
-.yes{color:#25F4EE;font-weight:bold}.no{color:#FE2C55}
+.hidden{display:none}.perm{background:#1e1e1e;padding:12px;border-radius:12px;margin-top:10px;border:1px solid #333}
+.perm label{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}.perm input{width:22px;height:22px;accent-color:#FE2C55}
 </style>
 </head>
 <body>
-<div class="top"><h1>👑 Sham Talk - إدارة كاملة</h1><a href="index.html">← التطبيق</a></div>
-<p>أهلا <b>المدير العام</b> <span class="badge b-owner">👑 مالك</span> - هاي اللوحة الجديدة فيها التوظيف و الصلاحيات</p>
+<div class="top"><h1>👑 تفعيل الموظفين بالـ ID</h1><a href="index.html">← التطبيق</a></div>
+<p>المدير العام <span class="badge b-owner">👑 مالك</span> - انت بتفعّل حساب الموظف بالـ ID تبعو</p>
 
 <div class="tabs">
-<button id="t-hire" class="active" onclick="show('hire')">🧑‍💼 توظيف + صلاحيات</button>
-<button id="t-perm" onclick="show('perm')">🛡️ جدول الصلاحيات</button>
-<button id="t-live" onclick="show('live')">🔴 بثوث</button>
-<button id="t-videos" onclick="show('videos')">🎬 فيديوهات</button>
-<button id="t-users" onclick="show('users')">👥 مستخدمين</button>
-<button id="t-jobs" onclick="show('jobs')">📩 طلبات توظيف</button>
+<button id="t-activate" class="active" onclick="show('activate')">✅ تفعيل حساب - توظيف</button>
+<button id="t-team" onclick="show('team')">👥 الموظفين المفعّلين</button>
 </div>
 
-<div id="sec-hire">
-<h3 style="margin-top:12px">➕ وظّف شخص جديد</h3>
-<input id="hName" placeholder="الاسم - مثال: محمد علي">
-<input id="hUser" placeholder="اليوزر - مثال: @mohammed">
-<select id="hRole" onchange="changeRole()">
+<div id="sec-activate">
+<h3 style="margin-top:12px">✅ تفعيل حساب موظف - بعد الاختبار</h3>
+<p style="color:#aaa;font-size:13px">1- اختبرت الشخص و طلع ملائم؟ 2- خد الـ ID تبع حسابو 3- فعّلو هون</p>
+<input id="aId" placeholder="🆔 ID حساب الموظف - مثال: 123456 - خدها من ملفو">
+<input id="aName" placeholder="اسم الموظف - مثال: محمد علي">
+<select id="aRole" onchange="changeRole()">
 <option value="admin">🛡️ ادمن - Admin</option>
 <option value="live">👁️ مراقب بثوث رسمي</option>
 <option value="mod">📝 مراقب محتوى</option>
-<option value="ads">📢 مسؤول إعلانات</option>
 </select>
-
-<div class="perm">
-<b>🛡️ الصلاحيات - اختار شو بيقدر يعمل:</b>
-<p style="color:#aaa;font-size:12px;margin-top:4px">علّم ✅ على الصلاحية الي بدك تعطيه ياها - و شيلها اذا ما بدك</p>
-<label>🗑️ حذف فيديو <input type="checkbox" id="p1" checked></label>
-<label>🚫 حظر مستخدم <input type="checkbox" id="p2" checked></label>
-<label>💬 حذف تعليق <input type="checkbox" id="p3" checked></label>
-<label>🔴 قطع بث مباشر <input type="checkbox" id="p4"></label>
-<label>👁️ دخول كمراقب على أي بث <input type="checkbox" id="p5"></label>
-<label>✅ موافقة / رفض فيديو <input type="checkbox" id="p6" checked></label>
-<label>🚨 مراجعة البلاغات <input type="checkbox" id="p7" checked></label>
-<label>🧑‍💼 توظيف مراقبين جدد <input type="checkbox" id="p8"></label>
-<label>📢 نشر إعلان رسمي <input type="checkbox" id="p9"></label>
-<label>💰 إدارة الأرباح <input type="checkbox" id="p10"></label>
-<label>✔️ توثيق حسابات <input type="checkbox" id="p11"></label>
-<label>📌 تثبيت فيديو <input type="checkbox" id="p12" checked></label>
+<div class="perm"><b>🛡️ المميزات - اختارها قبل التوظيف - بس هاي رح تطلعلو:</b>
+<label>🗑️ حذف فيديو <input type="checkbox" id="p_delVideo" checked></label>
+<label>🚫 حظر مستخدم <input type="checkbox" id="p_ban" checked></label>
+<label>💬 حذف تعليق <input type="checkbox" id="p_delComment" checked></label>
+<label>🔴 قطع بث مباشر <input type="checkbox" id="p_cutLive"></label>
+<label>👁️ دخول كمراقب على بث <input type="checkbox" id="p_watchLive"></label>
+<label>✅ موافقة على فيديو <input type="checkbox" id="p_approve" checked></label>
+<label>🚨 مراجعة البلاغات <input type="checkbox" id="p_reports" checked></label>
+<label>📌 تثبيت فيديو <input type="checkbox" id="p_pin" checked></label>
+</div>
+<textarea id="aMsg" rows="2" placeholder="رسالة التوظيف - مثال: مبروك تم قبولك ادمن بشام توك 🔥"></textarea>
+<button class="btn" onclick="activate()">✅ تفعيل الحساب + إرسال إشعار التوظيف</button>
+<p id="msg" style="color:#25F4EE;margin-top:8px"></p>
 </div>
 
-<label style="display:block;margin-top:10px"><input type="checkbox" checked style="width:20px"> اعطيه شارة + إطار رسمي بالتطبيق ✅</label>
-<button class="btn" onclick="hire()">توظيف الآن ✅</button>
-<p id="hireMsg" style="color:#25F4EE;margin-top:8px"></p>
-
-<h3>🧑‍💼 فريق العمل</h3>
-<div id="teamList">
-<div class="box"><img class="ava-owner" src="logo.png"><div class="txt"><b>أنت</b> <span class="badge b-owner">👑 مالك</span><br><small>كل الصلاحيات - 12/12 ✅</small></div></div>
-<div class="box"><img class="ava-admin" src="logo.png"><div class="txt"><b>أحمد</b> <span class="badge b-admin">🛡️ ADMIN</span><br><small>حذف فيديو ✅ حظر ✅ بلاغات ✅ قطع بث ❌</small></div><div class="btns"><button class="ok" onclick="alert('صلاحيات أحمد:\n✅ حذف فيديو\n✅ حظر\n✅ بلاغات\n❌ قطع بث\n❌ توظيف')">شوف صلاحياتو</button><button class="pin" onclick="alert('تم تعديل صلاحيات أحمد ✅')">تعديل صلاحيات</button><button class="del" onclick="this.closest('.box').remove();alert('تمت إقالة أحمد - انسحبت الشارة')">إقالة</button></div></div>
-<div class="box"><img class="ava-live" src="logo.png"><div class="txt"><b>سارة</b> <span class="badge b-live">👁️ مراقب LIVE</span><br><small>قطع بث ✅ دخول مراقب ✅ حذف فيديو ❌</small></div><div class="btns"><button class="ok" onclick="alert('صلاحيات سارة:\n✅ قطع بث\n✅ دخول كمراقب\n✅ تنبيه\n❌ حذف فيديو\n❌ حظر')">شوف صلاحياتها</button><button class="del" onclick="this.closest('.box').remove()">إقالة</button></div></div>
-<div class="box"><img class="ava-mod" src="logo.png"><div class="txt"><b>عمر</b> <span class="badge b-mod">📝 مراقب محتوى</span><br><small>حذف تعليق ✅ موافقة فيديو ✅ حظر ❌</small></div><div class="btns"><button class="del" onclick="this.closest('.box').remove()">إقالة</button></div></div>
-</div>
-</div>
-
-<div id="sec-perm" class="hidden">
-<h3 style="margin-top:12px">🛡️ جدول الصلاحيات - مين بيقدر يعمل شو</h3>
-<table>
-<tr><th>الصلاحية</th><th>👑 مالك</th><th>🛡️ ادمن</th><th>👁️ مراقب بثوث</th><th>📝 مراقب محتوى</th></tr>
-<tr><td>حذف فيديو</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
-<tr><td>حظر مستخدم</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
-<tr><td>قطع بث مباشر</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td></tr>
-<tr><td>دخول كمراقب على بث</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td></tr>
-<tr><td>حذف تعليق</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="yes">✅</td></tr>
-<tr><td>موافقة على فيديو</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="yes">✅</td></tr>
-<tr><td>مراجعة البلاغات</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td><td class="yes">✅</td></tr>
-<tr><td>توظيف مراقبين</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
-<tr><td>توظيف ادمن</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td></tr>
-<tr><td>نشر إعلان رسمي</td><td class="yes">✅</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td></tr>
-<tr><td>إقالة موظف</td><td class="yes">✅</td><td class="no">❌</td><td class="no">❌</td><td class="no">❌</td></tr>
-</table>
-<p style="margin-top:10px;color:#aaa;font-size:13px">هاد الجدول هو القانون الرسمي - كل موظف بيعرف حدودو</p>
-</div>
-
-<div id="sec-live" class="hidden">
-<h3 style="margin-top:12px">🔴 بثوث مباشرة</h3>
-<div class="box"><img src="logo.png"><div class="txt"><b>نجمه - 1,200 مشاهد</b><br><small>المراقب: سارة 👁️</small></div><div class="btns"><button class="ok" onclick="alert('دخلت كمراقب 👁️')">دخول كمراقب</button><button class="del" onclick="this.closest('.box').remove()">قطع بث</button></div></div>
-</div>
-
-<div id="sec-videos" class="hidden">
-<div class="box"><img src="logo.png"><div class="txt"><b>نجمه 🔥</b><br><small>92 لايك</small></div><div class="btns"><button class="pin" onclick="alert('تم التثبيت')">تثبيت</button><button class="del" onclick="this.closest('.box').remove()">حذف</button></div></div>
-</div>
-
-<div id="sec-users" class="hidden">
-<div class="box"><img src="logo.png"><div class="txt"><b>نجمه</b><br><small>@najmeh</small></div><div class="btns"><button class="pin" onclick="alert('تم ترقية نجمه لمراقب محتوى + إطار بنفسجي')">وظفه مراقب</button><button class="ban" onclick="alert('تم الحظر 🚫')">حظر</button></div></div>
-</div>
-
-<div id="sec-jobs" class="hidden">
-<div class="box"><img src="logo.png"><div class="txt"><b>ليث - بده مراقب بثوث</b><br><small>@laith • متفرغ 6 ساعات</small></div><div class="btns"><button class="ok" onclick="this.closest('.box').remove();alert('تم قبول ليث ✅ صار معو صلاحية قطع البث')">قبول ✅</button><button class="del" onclick="this.closest('.box').remove()">رفض</button></div></div>
-</div>
+<div id="sec-team" class="hidden"><h3 style="margin-top:12px">👥 الموظفين المفعّلين</h3><div id="teamList"></div></div>
 
 <script>
-function show(s){['hire','perm','live','videos','users','jobs'].forEach(function(x){document.getElementById('sec-'+x).classList.add('hidden');document.getElementById('t-'+x).classList.remove('active')});document.getElementById('sec-'+s).classList.remove('hidden');document.getElementById('t-'+s).classList.add('active')}
-function changeRole(){let r=document.getElementById('hRole').value;let ids=['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12'];ids.forEach(function(id){document.getElementById(id).checked=false});if(r==='admin'){['p1','p2','p3','p6','p7','p12'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='live'){['p4','p5','p7'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='mod'){['p3','p6','p7'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='ads'){['p9'].forEach(function(id){document.getElementById(id).checked=true})}}
-function hire(){let n=document.getElementById('hName').value||'موظف جديد';let role=document.getElementById('hRole').options[document.getElementById('hRole').selectedIndex].text;let perms=[];if(document.getElementById('p1').checked)perms.push('حذف فيديو');if(document.getElementById('p2').checked)perms.push('حظر');if(document.getElementById('p4').checked)perms.push('قطع بث');if(document.getElementById('p3').checked)perms.push('حذف تعليق');let d=document.createElement('div');d.className='box';d.innerHTML='<img class="ava-admin" src="logo.png"><div class="txt"><b>'+n+'</b> <span class="badge b-admin">'+role+'</span><br><small>صلاحياتو: '+perms.join(' • ')+'</small></div><div class="btns"><button class="del" onclick="this.closest(\'.box\').remove()">إقالة</button></div>';document.getElementById('teamList').appendChild(d);document.getElementById('hireMsg').textContent='تم توظيف '+n+' ✅ صلاحياتو: '+perms.join(' ، ');alert('تم توظيف '+n+' ✅\nصلاحياتو: '+perms.join(' - '))}
+function show(s){['activate','team'].forEach(function(x){document.getElementById('sec-'+x).classList.add('hidden');document.getElementById('t-'+x).classList.remove('active')});document.getElementById('sec-'+s).classList.remove('hidden');document.getElementById('t-'+s).classList.add('active')}
+function getStaff(){try{return JSON.parse(localStorage.getItem('sham_staff')||'[]')}catch(e){return[]}}
+function saveStaff(s){localStorage.setItem('sham_staff',JSON.stringify(s))}
+function getNotifs(){try{return JSON.parse(localStorage.getItem('sham_notifs')||'[]')}catch(e){return[]}}
+function changeRole(){let r=document.getElementById('aRole').value;let ids=['p_delVideo','p_ban','p_delComment','p_cutLive','p_watchLive','p_approve','p_reports','p_pin'];ids.forEach(function(id){document.getElementById(id).checked=false});if(r==='admin'){['p_delVideo','p_ban','p_delComment','p_approve','p_reports','p_pin'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='live'){['p_cutLive','p_watchLive','p_reports'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='mod'){['p_delComment','p_approve','p_reports'].forEach(function(id){document.getElementById(id).checked=true})}}
+function activate(){
+let id=document.getElementById('aId').value.trim(); if(!id){alert('اكتب ID حساب الموظف - خدها من ملفو');return}
+let name=document.getElementById('aName').value.trim()||'موظف';
+let role=document.getElementById('aRole').value;
+let roleName=role==='admin'?'ادمن':role==='live'?'مراقب بثوث رسمي':'مراقب محتوى';
+let perms={delVideo:document.getElementById('p_delVideo').checked,ban:document.getElementById('p_ban').checked,delComment:document.getElementById('p_delComment').checked,cutLive:document.getElementById('p_cutLive').checked,watchLive:document.getElementById('p_watchLive').checked,approve:document.getElementById('p_approve').checked,reports:document.getElementById('p_reports').checked,pin:document.getElementById('p_pin').checked};
+let staff=getStaff(); staff=staff.filter(function(s){return s.id!==id}); staff.push({id:id,name:name,role:role,perms:perms,active:true}); saveStaff(staff);
+let notifs=getNotifs(); notifs.push({id:id,title:'🎉 تم توظيفك!',text:document.getElementById('aMsg').value||('مبروك '+name+' تم توظيفك '+roleName+' في Sham Talk 🔥 فوت على حسابك - صارت عندك أيقونة مركز الادمن'),role:roleName,time:new Date().toLocaleString('ar')}); localStorage.setItem('sham_notifs',JSON.stringify(notifs));
+document.getElementById('msg').textContent='تم تفعيل ID '+id+' ✅ صار '+roleName+' - وصلو إشعار التوظيف';
+alert('تم تفعيل '+name+' ✅\nID: '+id+'\nالمنصب: '+roleName+'\n\nهلق هو لما يفوت على حسابو - رح يوصلو إشعار التوظيف و تطلعلو أيقونة مركز الادمن');
+renderTeam(); show('team');
+}
+function renderTeam(){
+let staff=getStaff(); let html=staff.length?'':'<p style="color:#aaa;margin-top:10px">لسا ما فعّلت حدا</p>';
+staff.forEach(function(s,i){
+let badge=s.role==='admin'?'🛡️ ADMIN':s.role==='live'?'👁️ مراقب LIVE':'📝 مراقب محتوى';
+let p=[]; if(s.perms.delVideo)p.push('حذف فيديو'); if(s.perms.ban)p.push('حظر'); if(s.perms.cutLive)p.push('قطع بث'); if(s.perms.delComment)p.push('حذف تعليق');
+html+='<div class="box"><img src="logo.png"><div class="txt"><b>'+s.name+'</b> <span class="badge b-admin">'+badge+'</span><br><small>🆔 ID: '+s.id+'<br>مميزاتو: '+(p.join(' • ')||'ولا ميزة')+'</small></div><div class="btns"><button class="del" onclick="removeStaff('+i+')">إلغاء التفعيل</button></div></div>';
+});
+document.getElementById('teamList').innerHTML=html;
+}
+function removeStaff(i){if(!confirm('تلغي تفعيلو؟ رح تختفي أيقونة مركز الادمن من حسابو'))return; let s=getStaff(); let removed=s.splice(i,1)[0]; saveStaff(s); let n=getNotifs(); n.push({id:removed.id,title:'تم إلغاء تفعيلك',text:'تم إلغاء تفعيل حسابك من فريق Sham Talk',role:'',time:''}); localStorage.setItem('sham_notifs',JSON.stringify(n)); renderTeam(); alert('تم إلغاء التفعيل 🚫')}
+renderTeam();
 </script>
 </body>
 </html>
