@@ -3,201 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيقي</title>
+<title>لوحة تحكم ShamTalk 👑</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#0f0f0f;color:#fff;padding-bottom:80px}
-.top{padding:16px;text-align:center;font-weight:bold;font-size:20px;background:#1a1a1a;position:sticky;top:0;z-index:10}
-.feed{padding:14px;display:flex;flex-direction:column;gap:14px}
-.post{background:#1a1a1a;border-radius:16px;padding:14px}
-.post img{width:100%;border-radius:12px;margin-top:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333}
-.bottom div{cursor:pointer;font-size:22px;text-align:center}
-.bottom small{display:block;font-size:11px;color:#aaa}
-.page{display:none;padding:16px}
-.page.active{display:block}
-.card{background:#1a1a1a;border-radius:20px;padding:24px;text-align:center}
-.avatar-wrap{position:relative;width:120px;height:120px;margin:0 auto}
-.avatar-wrap img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #333}
-.edit-pic{position:absolute;top:2px;left:2px;background:#ff2d55;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;border:2px solid #fff}
-.name-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
-.name-row h2{margin:0;font-size:24px}
-.edit-name{background:#2a2a2a;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.id-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:14px;color:#ccc}
-.badge{background:linear-gradient(45deg,#ff9a00,#ff2d55);color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.badge.owner{background:linear-gradient(45deg,#ffd700,#ff9a00,#ffd700);color:#000;animation:glow 1.2s infinite alternate;box-shadow:0 0 15px #ffd700}
-@keyframes glow{from{box-shadow:0 0 5px #ffd700;transform:scale(1)}to{box-shadow:0 0 25px #ffd700,0 0 40px #ff9a00;transform:scale(1.05)}}
-.owner-id{font-weight:bold;color:#ffd700;animation:glowText 1.2s infinite alternate}
-@keyframes glowText{from{text-shadow:0 0 5px #ffd700}to{text-shadow:0 0 20px #ffd700,0 0 30px #ff9a00}}
-.stats{display:flex;justify-content:center;gap:16px;margin-top:16px}
-.stat{background:#222;padding:10px 18px;border-radius:14px;font-size:17px;font-weight:bold}
-.stat span{font-size:19px}
-.btn{background:#ff2d55;color:#fff;border:none;padding:12px;border-radius:12px;width:100%;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
-.btn2{background:#2a2a2a;color:#fff;border:none;padding:10px;border-radius:12px;width:100%;margin-top:8px;cursor:pointer}
-input,select{width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px;font-size:15px;text-align:center;background:#222;color:#fff}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);align-items:center;justify-content:center;z-index:99}
-.modal-box{background:#222;padding:20px;border-radius:16px;width:88%;max-width:320px;text-align:center}
-.owner-panel{background:#111;border:2px solid #ffd700;border-radius:16px;padding:16px;margin-top:16px}
-.hidden{display:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#0B0B1A;color:white;display:flex}
+.sidebar{width:230px;background:#141422;min-height:100vh;padding:12px;position:fixed;right:0;top:0;overflow-y:auto;padding-bottom:80px}
+.sidebar h2{font-size:16px;text-align:center;padding:10px;background:linear-gradient(135deg,#7C3AED,#EC4899);border-radius:12px;margin-bottom:12px}
+.menu-title{font-size:11px;color:#FFD700;margin:12px 0 6px;border-bottom:1px solid #ffffff10;padding-bottom:4px}
+.menu-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;margin-bottom:2px}
+.menu-item:hover,.menu-item.active{background:#7C3AED}
+.main{margin-right:230px;flex:1;padding:12px;width:100%}
+.card{margin-bottom:12px;background:#1A1A2E;border-radius:16px;padding:14px;border:1px solid #ffffff10}
+.card h3{font-size:15px;margin-bottom:10px;color:#FFD700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#1E1E35;border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:18px;display:block;color:#FFD700}
+.stat span{font-size:11px;color:#aaa}
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.row input,.row select{flex:1;background:#22223A;border:1px solid #ffffff15;color:white;padding:11px;border-radius:12px;outline:none;min-width:120px}
+.btn{background:linear-gradient(135deg,#EC4899,#F97316);color:white;border:none;padding:11px 16px;border-radius:12px;font-weight:bold;cursor:pointer}
+.btn-green{background:#22C55E}.btn-red{background:#EF4444}.btn-gold{background:#F59E0B;color:#000}.btn-blue{background:#0EA5E9}.btn-purple{background:#7C3AED}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#FFD700;text-align:right;padding:8px;border-bottom:1px solid #ffffff15}
+td{padding:8px;border-bottom:1px solid #ffffff10}
+.badge{font-size:10px;padding:3px 7px;border-radius:8px;font-weight:bold}
+@media(max-width:700px){.sidebar{width:60px}.sidebar h2,.menu-item b,.menu-title{display:none}.main{margin-right:60px}}
 </style>
 </head>
 <body>
 
-<div class="top">تطبيقي 🔥</div>
-
-<!-- الصفحة الرئيسية -->
-<div id="homePage" class="page active">
-  <div class="feed">
-    <div class="post"><b>ابراهيم 🛡️ ADMIN</b><br><small>ID: 1 • ⭐ 0 🔥 0</small><p>اهلا بالكل 🔥</p><img src="https://via.placeholder.com/400x220"></div>
-    <div class="post"><b>احمد</b><br><small>ID: 847392 • ⭐ 0 🔥 0</small><p>فيديو جديد ✨</p><img src="https://via.placeholder.com/400x220"></div>
-  </div>
+<div class="sidebar">
+<h2>👑 ShamTalk</h2>
+<div class="menu-title">إدارة المستخدمين</div>
+<div class="menu-item active" onclick="showSec('users',this)"><span>👥</span><b>إدارة المستخدمين</b></div>
+<div class="menu-item" onclick="showSec('users',this)"><span>🔍</span><b>مستخدم - مستكشف</b></div>
+<div class="menu-item" onclick="showSec('agency',this)"><span>🏢</span><b>وكالة</b></div>
+<div class="menu-item" onclick="showSec('users',this)"><span>👮</span><b>إدارة المشرفين</b></div>
+<div class="menu-title">التوظيف 💼</div>
+<div class="menu-item" onclick="showSec('jobs',this)"><span>💼</span><b>قسم التوظيف</b></div>
+<div class="menu-title">الغرف</div>
+<div class="menu-item" onclick="showSec('rocket',this)"><span>🎉</span><b>صالة الحفلات HD</b></div>
+<div class="menu-item" onclick="showSec('rocket',this)"><span>📹</span><b>الحد الفيديو</b></div>
+<div class="menu-title">إرشادات</div>
+<div class="menu-item" onclick="showSec('gifts',this)"><span>🎁</span><b>هدية - صندوق الهدايا</b></div>
+<div class="menu-item" onclick="showSec('frames',this)"><span>🖼️</span><b>الاطارات والشارات و VIP</b></div>
+<div class="menu-title">المتجر</div>
+<div class="menu-item" onclick="showSec('shop',this)"><span>🛍️</span><b>المتجر والهدايا</b></div>
+<div class="menu-title">النظام</div>
+<div class="menu-item" onclick="showSec('complaint',this)"><span>📩</span><b>علبة شكاوي</b></div>
+<div class="menu-item" onclick="showSec('system',this)"><span>⚙️</span><b>نظام</b></div>
+<div class="menu-item" onclick="showSec('rocket',this)"><span>🚀</span><b>الصاروخ</b></div>
 </div>
 
-<!-- صفحة حسابي -->
-<div id="myPage" class="page">
-  <div class="card">
-    <div class="avatar-wrap">
-      <img id="avatarImg" src="https://via.placeholder.com/120">
-      <div class="edit-pic" onclick="document.getElementById('fileInput').click()">✏️</div>
-      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="changePic(event)">
-    </div>
-    <div class="name-row">
-      <h2 id="userName">ابراهيم</h2>
-      <div class="edit-name" onclick="openNameModal()">✏️</div>
-    </div>
-    <div class="id-row">
-      <span id="userId">ID: 847392</span>
-      <span id="userBadge" class="badge">🛡️ ADMIN</span>
-    </div>
-    <div class="stats">
-      <div class="stat"><span>⭐</span> <b id="levelNum">0</b></div>
-      <div class="stat"><span>🔥</span> <b id="charmNum">0</b></div>
-    </div>
-    <button class="btn" onclick="openOwnerCode()">لوحة الأونر 🔑</button>
-    <p style="color:#888;font-size:12px">الادمن و المراقبة - جوا حسابي</p>
-    <div id="adminTools" class="hidden">
-      <h3>🛡️ أدوات المراقبة</h3>
-      <button class="btn2" onclick="alert('البلاغات: لا يوجد بلاغ جديد')">📩 البلاغات</button>
-      <button class="btn2" onclick="alert('تم حذف الفيديو المخالف')">🗑️ حذف فيديو مخالف</button>
-    </div>
-    <!-- لوحة الاونر - برا التطبيق - بالكود -->
-    <div id="ownerPanel" class="owner-panel hidden">
-      <h3>👑 لوحة المالك - الأونر</h3>
-      <p style="font-size:13px;color:#ffd700">انت المالك - كل الصلاحيات عندك</p>
-      <input id="targetOldId" placeholder="ID الحالي تبع الشخص - مثلا 847392">
-      <input id="newSpecialId" placeholder="ID المميز الجديد - مثلا 7">
-      <button class="btn" onclick="sendSpecialId()">🎁 ارسال ID مميز</button>
-      <input id="makeAdminId" placeholder="ID الشخص - لتعيينو ادمن">
-      <button class="btn2" onclick="makeAdmin()">🛡️ تعيين ادمن</button>
-      <p id="ownerMsg" style="color:#0f0"></p>
-    </div>
-  </div>
+<div class="main">
+<div class="stats">
+<div class="stat"><b id="totalUsers">0</b><span>مستخدم</span></div>
+<div class="stat"><b id="totalCoins">0</b><span>كوينز</span></div>
+<div class="stat"><b id="rocketLvl">1</b><span>فل الصاروخ</span></div>
+<div class="stat"><b id="totalJobs">0</b><span>طلب توظيف</span></div>
 </div>
 
-<div class="bottom">
-  <div onclick="showPage('homePage')">🏠<small>الرئيسية</small></div>
-  <div onclick="showPage('myPage')">👤<small>حسابي</small></div>
+<!-- المستخدمين -->
+<div id="sec-users" class="card"><h3>👥 إدارة المستخدمين</h3>
+<div class="row"><input id="searchID" placeholder="اكتب ID..."><button class="btn" onclick="searchUser()">بحث 🔍</button></div>
+<div id="searchResult" style="color:#FFD700;font-size:13px;"></div>
+<div class="row"><input id="newID" placeholder="ID - 7 أرقام"><input id="newName" placeholder="الاسم"><button class="btn btn-green" onclick="addUser()">+ اضافة</button></div>
+<table><tr><th>ID</th><th>الاسم</th><th>الفل</th><th>كوينز</th><th>الشارات</th><th>تحكم</th></tr><tbody id="usersTable"></tbody></table>
+<div class="row" style="margin-top:10px;"><input id="muteID" placeholder="ID للكتم"><button class="btn btn-red" onclick="muteUser()">🔇 كتم</button><button class="btn btn-green" onclick="unmuteUser()">🔊 فك كتم</button></div>
+<div class="row"><input id="banID" placeholder="ID للحظر"><button class="btn btn-red" onclick="banUser()">حظر 🚫</button><button class="btn" onclick="unbanUser()">فك حظر ✅</button></div>
+<div id="userMsg" style="color:#22C55E;font-size:13px;"></div>
 </div>
 
-<div class="modal" id="nameModal">
-  <div class="modal-box">
-    <h3>غير الاسم</h3>
-    <input id="newNameInput" placeholder="الاسم الجديد">
-    <button class="btn" onclick="saveName()">حفظ ✅</button>
-  </div>
+<!-- التوظيف -->
+<div id="sec-jobs" class="card" style="display:none;"><h3>💼 قسم التوظيف</h3>
+<div class="row">
+<select id="jobRole">
+<option value="مدير">👑 مدير</option>
+<option value="مساعد مدير">🛡️ مساعد مدير</option>
+<option value="سوبر ادمن خدمة العملاء">💎 سوبر ادمن خدمة العملاء</option>
+<option value="ادمن خدمة العملاء">🎧 ادمن خدمة العملاء</option>
+<option value="سوبر ادمن جلب وكالات">🏢 سوبر ادمن جلب وكالات</option>
+<option value="بي دي جلب وكالات">📣 بي دي جلب وكالات</option>
+</select>
+<input id="jobID" placeholder="ID الموظف">
+<input id="jobName" placeholder="اسم الموظف">
+</div>
+<div class="row"><input id="jobSalary" type="number" placeholder="الراتب - كوينز"><button class="btn btn-gold" onclick="addJob()">+ توظيف ✅</button></div>
+<table><tr><th>ID</th><th>الاسم</th><th>الوظيفة</th><th>الراتب</th><th>تحكم</th></tr><tbody id="jobsTable"></tbody></table>
+<div id="jobMsg" style="color:#22C55E;font-size:13px;margin-top:6px;"></div>
+</div>
+
+<!-- الاطارات -->
+<div id="sec-frames" class="card" style="display:none;"><h3>🖼️ الاطارات والشارات و VIP</h3>
+<h3 style="color:#fff;font-size:13px;">🖼️ اضافة اطار</h3>
+<div class="row"><input id="frameName" placeholder="اسم الاطار"><input id="frameEmoji" placeholder="ايموجي - 👑"><input id="frameColor" placeholder="لون - #FFD700"><input id="framePrice" type="number" placeholder="سعر الاطار"><button class="btn btn-gold" onclick="addFrame()">+ اضافة اطار</button></div>
+<div id="framesList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+<h3 style="color:#fff;font-size:13px;margin-top:14px;">🏅 اضافة شارة</h3>
+<div class="row"><input id="badgeName" placeholder="اسم الشارة"><input id="badgeEmoji" placeholder="ايموجي - ⭐"><input id="badgeColor" placeholder="لون - #EC4899"><button class="btn btn-blue" onclick="addBadge()">+ اضافة شارة</button></div>
+<div id="badgesList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+<h3 style="color:#fff;font-size:13px;margin-top:14px;">👑 تخصيص شكل الـ VIP</h3>
+<div class="row"><select id="vipStyle"><option value="gold">ذهبي 👑</option><option value="diamond">ألماسي 💎</option><option value="crown">تاج ملكي 👑</option><option value="fire">ناري 🔥</option><option value="rainbow">قوس قزح 🌈</option></select><input id="vipColor" placeholder="لون الـ VIP - #FFD700"><button class="btn btn-purple" onclick="saveVipStyle()">حفظ شكل الـ VIP ✅</button></div>
+<div style="background:#22223A;padding:12px;border-radius:12px;text-align:center;"><span id="vipPreview" style="font-size:22px;font-weight:bold;color:#FFD700;">👑 VIP - صاحب الغرفة</span></div>
+<h3 style="color:#fff;font-size:13px;margin-top:14px;">🎁 اعطي اطار / شارة / VIP لمستخدم</h3>
+<div class="row"><input id="giveID" placeholder="ID المستخدم"><select id="giveType"><option value="frame">اطار 🖼️</option><option value="badge">شارة 🏅</option><option value="vip">VIP 👑</option></select><select id="giveItem"><option>اختار من القائمة فوق</option></select><button class="btn btn-green" onclick="giveItem()">اعطي 🎁</button></div>
+<div id="frameMsg" style="color:#22C55E;font-size:13px;"></div>
+</div>
+
+<!-- الهدايا -->
+<div id="sec-gifts" class="card" style="display:none;"><h3>🎁 صندوق الهدايا - التحكم بالأسعار</h3><div id="giftsAdminList"></div><div class="row" style="margin-top:10px;"><input id="newGiftEmoji" placeholder="ايموجي هدية جديدة"><input id="newGiftName" placeholder="اسم الهدية"><input id="newGiftPrice" type="number" placeholder="السعر"><button class="btn btn-green" onclick="addGiftAdmin()">+ اضافة هدية</button></div><div id="giftMsg" style="color:#22C55E;"></div></div>
+
+<!-- الصاروخ -->
+<div id="sec-rocket" class="card" style="display:none;"><h3>🚀 الصاروخ</h3><div class="row"><span>الفل: <b id="adminLvl" style="color:#FFD700;">1</b></span><span>الدعم: <b id="adminCur" style="color:#FFD700;">0</b></span></div><div class="row"><select id="setLevel"><option value="1">فل 1</option><option value="2">فل 2</option><option value="3">فل 3</option><option value="4">فل 4</option><option value="5">فل 5</option><option value="6">فل 6</option><option value="7">فل 7</option><option value="8">فل 8</option><option value="9">فل 9</option><option value="10">فل 10</option></select><button class="btn btn-gold" onclick="changeLevel()">تغيير الفل</button></div><div class="row"><button class="btn btn-green" onclick="explodeNow()">💥 فجر الصاروخ</button><button class="btn btn-red" onclick="resetRocket()">🔄 تصفير</button></div></div>
+
+<!-- الوكالات -->
+<div id="sec-agency" class="card" style="display:none;"><h3>🏢 وكالة - جلب وكالات</h3><div class="row"><input id="agencyID" placeholder="ID الوكالة"><input id="agencyName" placeholder="اسم الوكالة"><button class="btn btn-green" onclick="addAgency()">+ اضافة وكالة</button></div><table><tr><th>ID</th><th>اسم الوكالة</th><th>المضيفين</th></tr><tbody id="agencyTable"></tbody></table></div>
+
+<!-- المتجر -->
+<div id="sec-shop" class="card" style="display:none;"><h3>🛍️ المتجر والهدايا</h3><p style="font-size:13px;">من هون بتتحكم بالمتجر - شحن الكوينز - الاطارات - الشارات</p><div class="row"><button class="btn" onclick="showSec('frames',null)">روح على الاطارات 🖼️</button><button class="btn btn-gold" onclick="showSec('gifts',null)">روح على أسعار الهدايا 🎁</button></div><div id="shopList" style="margin-top:10px;"></div></div>
+
+<!-- الشكاوي -->
+<div id="sec-complaint" class="card" style="display:none;"><h3>📩 علبة شكاوي</h3><div id="complaintList" style="font-size:13px;">لا يوجد شكاوي هلا ✅</div></div>
+<div id="sec-system" class="card" style="display:none;"><h3>⚙️ نظام</h3><div class="row"><button class="btn btn-red" onclick="clearAll()">🗑️ مسح كل البيانات</button></div></div>
+
 </div>
 
 <script>
-// ===== بيانات المستخدم =====
-let myData = JSON.parse(localStorage.getItem('myData') || '{}');
-// اذا مستخدم جديد - ID عشوائي
-if(!myData.id){
-  myData = {
-    name: 'ابراهيم',
-    id: Math.floor(100000 + Math.random()*900000).toString(),
-    level: 0,
-    charm: 0,
-    role: 'admin', // غيرها لـ user اذا مستخدم عادي - و owner اذا انت المالك
-    pic: 'https://via.placeholder.com/120'
-  };
-  localStorage.setItem('myData', JSON.stringify(myData));
-}
-function render(){
-  document.getElementById('userName').innerText = myData.name;
-  document.getElementById('avatarImg').src = myData.pic;
-  document.getElementById('levelNum').innerText = myData.level;
-  document.getElementById('charmNum').innerText = myData.charm;
-  let idEl = document.getElementById('userId');
-  let badge = document.getElementById('userBadge');
-  if(myData.role === 'owner'){
-    idEl.innerHTML = 'ID: <span class="owner-id">0 ✨</span>';
-    badge.innerText = '👑 المالك';
-    badge.className = 'badge owner';
-  } else if(myData.role === 'admin'){
-    idEl.innerText = 'ID: ' + myData.id;
-    badge.innerText = '🛡️ ADMIN';
-    badge.className = 'badge';
-  } else {
-    idEl.innerText = 'ID: ' + myData.id;
-    badge.style.display = 'none';
-  }
-  if(myData.role === 'admin' || myData.role === 'owner'){
-    document.getElementById('adminTools').classList.remove('hidden');
-  }
-}
-render();
+// ===============================
+// هون بتزود كل شي بلوحة التحكم - من هون بس!
+// ===============================
 
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-function openNameModal(){
-  document.getElementById('nameModal').style.display='flex';
-  document.getElementById('newNameInput').value = myData.name;
-}
-function saveName(){
-  let n = document.getElementById('newNameInput').value.trim();
-  if(n){ myData.name = n; localStorage.setItem('myData', JSON.stringify(myData)); render(); }
-  document.getElementById('nameModal').style.display='none';
-}
-function changePic(e){
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader();
-  r.onload = function(ev){ myData.pic = ev.target.result; localStorage.setItem('myData', JSON.stringify(myData)); render(); alert('تم تغيير الصورة ✅'); }
-  r.readAsDataURL(f);
-}
-document.getElementById('nameModal').addEventListener('click', function(e){ if(e.target===this) this.style.display='none'; });
+// 1. المستخدمين - زود مستخدم هون - انسخ سطر
+let users = JSON.parse(localStorage.getItem('admin_users')||'null') || [
+{id:'1975327',name:'صاحب الغرفة',level:10,coins:500000,vip:true,mod:true,muted:false,banned:false,frame:'👑',badges:['⭐']},
+{id:'3428910',name:'أحمد',level:5,coins:120000,vip:false,mod:false,muted:false,banned:false,frame:'',badges:[]},
+{id:'7812345',name:'سارة',level:7,coins:250000,vip:true,mod:false,muted:false,banned:false,frame:'💎',badges:['🔥']},
+// زود مستخدم هون - مثال:
+// {id:'1234567',name:'مستخدم جديد',level:1,coins:0,vip:false,mod:false,muted:false,banned:false,frame:'',badges:[]},
+];
 
-// ===== لوحة الاونر - بالكود - برا التطبيق =====
-function openOwnerCode(){
-  let code = prompt('اكتب كود الأونر:');
-  if(code === '1234'){ // غير الكود هون - حط كودك السري
-    document.getElementById('ownerPanel').classList.remove('hidden');
-    myData.role = 'owner'; myData.id = '0';
-    localStorage.setItem('myData', JSON.stringify(myData));
-    render();
-    alert('اهلا بالمالك 👑');
-  } else { alert('الكود غلط'); }
+// 2. الوظائف - هاي الوظائف ال 6 - لو بدك تزود وظيفة - زود سطر هون
+let jobRoles = ['مدير','مساعد مدير','سوبر ادمن خدمة العملاء','ادمن خدمة العملاء','سوبر ادمن جلب وكالات','بي دي جلب وكالات'];
+// زود وظيفة هون - مثال: 'مشرف غرف'
+
+// 3. الاطارات - زود اطار هون
+let frames = JSON.parse(localStorage.getItem('sham_frames')||'null') || [
+{name:'اطار ذهبي',emoji:'👑',color:'#FFD700',price:50000},
+{name:'اطار ناري',emoji:'🔥',color:'#EF4444',price:30000},
+{name:'اطار ألماسي',emoji:'💎',color:'#0EA5E9',price:80000},
+// زود اطار هون - مثال: {name:'اطار جديد',emoji:'🌈',color:'#EC4899',price:10000},
+];
+
+// 4. الشارات - زود شارة هون
+let badges = JSON.parse(localStorage.getItem('sham_badges')||'null') || [
+{name:'شارة النجم',emoji:'⭐',color:'#FFD700'},
+{name:'شارة النار',emoji:'🔥',color:'#EF4444'},
+{name:'شارة الملك',emoji:'👑',color:'#FFD700'},
+// زود شارة هون
+];
+
+// 5. الهدايا - زود هدية هون - وهي نفسها اللي بالتطبيق!
+let giftPrices = JSON.parse(localStorage.getItem('gift_prices')||'null') || [
+{emoji:'🌹',name:'وردة',price:1000},
+{emoji:'🎁',name:'هدية',price:5000},
+{emoji:'👑',name:'تاج',price:10000},
+{emoji:'🚀',name:'صاروخ',price:25000},
+{emoji:'💎',name:'ألماس',price:50000},
+{emoji:'🦁',name:'أسد',price:100000},
+// زود هدية هون
+];
+
+// ===============================
+// من هون وتحت - لا تلعب فيه
+// ===============================
+let jobs = JSON.parse(localStorage.getItem('sham_jobs')||'[]');
+let agencies = JSON.parse(localStorage.getItem('sham_agencies')||'[]');
+let vipStyle = localStorage.getItem('vip_style')||'gold';
+let vipColor = localStorage.getItem('vip_color')||'#FFD700';
+let rocketLevel=parseInt(localStorage.getItem('admin_rocket_level')||'1');
+let rocketCurrent=parseInt(localStorage.getItem('admin_rocket_cur')||'0');
+function saveAll(){localStorage.setItem('admin_users',JSON.stringify(users));localStorage.setItem('sham_jobs',JSON.stringify(jobs));localStorage.setItem('sham_frames',JSON.stringify(frames));localStorage.setItem('sham_badges',JSON.stringify(badges));localStorage.setItem('gift_prices',JSON.stringify(giftPrices));localStorage.setItem('vip_style',vipStyle);localStorage.setItem('vip_color',vipColor);localStorage.setItem('sham_agencies',JSON.stringify(agencies));localStorage.setItem('admin_rocket_level',rocketLevel);localStorage.setItem('admin_rocket_cur',rocketCurrent);}
+function showSec(id,el){['users','jobs','frames','gifts','rocket','shop','agency','complaint','system'].forEach(k=>{let e=document.getElementById('sec-'+k);if(e)e.style.display='none';});document.getElementById('sec-'+id).style.display='block';if(el){document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active'));el.classList.add('active');}}
+function renderAll(){
+document.getElementById('totalUsers').innerText=users.length;
+document.getElementById('totalCoins').innerText=users.reduce((s,u)=>s+u.coins,0);
+document.getElementById('rocketLvl').innerText=rocketLevel;
+document.getElementById('totalJobs').innerText=jobs.length;
+document.getElementById('adminLvl').innerText=rocketLevel;document.getElementById('adminCur').innerText=rocketCurrent;
+let tb=document.getElementById('usersTable');tb.innerHTML='';users.forEach((u,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td><b style="color:#FFD700;">${u.id}</b></td><td>${u.frame||''} ${u.name} ${u.vip?'👑':''}</td><td>فل ${u.level}</td><td>${u.coins} 🪙</td><td>${(u.badges||[]).join(' ')} ${u.vip?'<span class="badge" style="background:'+vipColor+';color:#000;">VIP</span>':''}</td><td><button onclick="delUser(${i})" style="background:#EF4444;color:white;border:none;padding:4px 8px;border-radius:8px;">حذف</button></td>`;tb.appendChild(tr);});
+let jt=document.getElementById('jobsTable');jt.innerHTML='';jobs.forEach((j,i)=>{let tr=document.createElement('tr');tr.innerHTML=`<td><b style="color:#FFD700;">${j.id}</b></td><td>${j.name}</td><td><span class="badge" style="background:#7C3AED;">${j.role}</span></td><td>${j.salary} 🪙</td><td><button onclick="delJob(${i})" style="background:#EF4444;color:white;border:none;padding:4px 8px;border-radius:8px;">فصل</button></td>`;jt.appendChild(tr);});
+let fl=document.getElementById('framesList');fl.innerHTML='';frames.forEach((f,i)=>{let d=document.createElement('div');d.style.cssText=`border:3px solid ${f.color};border-radius:50%;width:70px;height:70px;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;`;d.innerHTML=`<span>${f.emoji}</span><span style="font-size:8px;position:absolute;bottom:-18px;white-space:nowrap;">${f.name} - ${f.price}</span><button onclick="delFrame(${i})" style="position:absolute;top:-5px;left:-5px;background:red;color:white;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;">x</button>`;fl.appendChild(d);});
+let bl=document.getElementById('badgesList');bl.innerHTML='';badges.forEach((b,i)=>{let d=document.createElement('div');d.style.cssText=`background:${b.color};padding:8px 12px;border-radius:12px;font-size:13px;`;d.innerHTML=`${b.emoji} ${b.name} <button onclick="delBadge(${i})" style="background:red;color:white;border:none;border-radius:50%;width:18px;height:18px;">x</button>`;bl.appendChild(d);});
+let gl=document.getElementById('giftsAdminList');gl.innerHTML='';giftPrices.forEach((g,i)=>{let d=document.createElement('div');d.className='row';d.innerHTML=`<span style="min-width:120px;">${g.emoji} ${g.name}</span><input id="giftPrice_${i}" type="number" value="${g.price}"><button class="btn btn-green" onclick="saveGiftPrice(${i})">حفظ ✅</button><button class="btn btn-red" onclick="delGift(${i})">حذف</button>`;gl.appendChild(d);});
+let at=document.getElementById('agencyTable');at.innerHTML='';agencies.forEach(a=>{let tr=document.createElement('tr');tr.innerHTML=`<td>${a.id}</td><td>${a.name}</td><td>${a.hosts||0}</td>`;at.appendChild(tr);});
+let shop=document.getElementById('shopList');shop.innerHTML='<b>الهدايا بالمتجر:</b><br>'+giftPrices.map(g=>`${g.emoji} ${g.name} - ${g.price} 🪙`).join(' • ');
+updateVipPreview();updateGiveSelect();
 }
-// ===== ارسال ID مميز - من عادي الى مميز =====
-function sendSpecialId(){
-  let oldId = document.getElementById('targetOldId').value.trim();
-  let newId = document.getElementById('newSpecialId').value.trim();
-  if(!oldId || !newId){ alert('اكتب الـ ID القديم و الجديد'); return; }
-  // اذا الشخص هو انت - بيتغير عندك فورا
-  if(oldId === myData.id){
-    myData.id = newId;
-    localStorage.setItem('myData', JSON.stringify(myData));
-    render();
-  }
-  document.getElementById('ownerMsg').innerText = '✅ تم ارسال ID مميز: ' + newId + ' للشخص صاحب ID: ' + oldId + ' - و تغير عندو من عادي الى مميز';
-  alert('🎁 تم ارسال ID مميز ' + newId + ' - و تغير عند الشخص');
-}
-function makeAdmin(){
-  let id = document.getElementById('makeAdminId').value.trim();
-  if(!id) return;
-  alert('✅ صار صاحب ID: ' + id + ' ادمن - و طلعتلو شارة 🛡️ تحت اسمو');
-}
+function updateVipPreview(){let styles={gold:'👑 VIP ذهبي',diamond:'💎 VIP ألماسي',crown:'👑 VIP ملكي',fire:'🔥 VIP ناري',rainbow:'🌈 VIP ملون'};document.getElementById('vipPreview').innerText=styles[vipStyle]||'👑 VIP';document.getElementById('vipPreview').style.color=vipColor;}
+function updateGiveSelect(){let sel=document.getElementById('giveItem');let type=document.getElementById('giveType').value;sel.innerHTML='';if(type==='frame')frames.forEach(f=>{let o=document.createElement('option');o.innerText=f.emoji+' '+f.name;sel.appendChild(o);});if(type==='badge')badges.forEach(b=>{let o=document.createElement('option');o.innerText=b.emoji+' '+b.name;sel.appendChild(o);});if(type==='vip'){let o=document.createElement('option');o.innerText='👑 VIP - '+vipStyle;sel.appendChild(o);}}
+document.getElementById('giveType').addEventListener('change',updateGiveSelect);
+function searchUser(){let id=document.getElementById('searchID').value.trim();let u=users.find(x=>x.id===id);document.getElementById('searchResult').innerText=u?`✅ ${u.name} - فل ${u.level} - ${u.coins} - ${u.vip?'VIP 👑':''} - اطار: ${u.frame||'ما عندو'}`:'❌ ما لقيت هاد الـ ID';}
+function addUser(){let id=document.getElementById('newID').value.trim();let name=document.getElementById('newName').value.trim()||'مستخدم جديد';if(id.length!==7){alert('ID لازم 7 أرقام!');return;}users.push({id:id,name:name,level:1,coins:0,vip:false,mod:false,muted:false,banned:false,frame:'',badges:[]});saveAll();renderAll();alert('تم اضافة '+name);}
+function delUser(i){if(confirm('حذف '+users[i].name+' ؟')){users.splice(i,1);saveAll();renderAll();}}
+function muteUser(){let id=document.getElementById('muteID').value.trim();let u=users.find(x=>x.id===id);if(!u){document.getElementById('userMsg').innerText='❌ ما لقيت هاد الـ ID';return;}u.muted=true;saveAll();renderAll();document.getElementById('userMsg').innerText='🔇 تم كتم '+u.name;}
+function unmuteUser(){let id=document.getElementById('muteID').value.trim();let u=users.find(x=>x.id===id);if(!u)return;u.muted=false;saveAll();renderAll();document.getElementById('userMsg').innerText='🔊 تم فك كتم '+u.name;}
+function banUser(){let id=document.getElementById('banID').value.trim();let u=users.find(x=>x.id===id);if(u)u.banned=true;saveAll();renderAll();document.getElementById('userMsg').innerText='🚫 تم حظر '+id;}
+functionfunction unbanUser(){let id=document.getElementById('banID').value.trim();let u=users.find(x=>x.id===id);if(u)u.banned=false;saveAll();renderAll();document.getElementById('userMsg').innerText='✅ تم فك حظر '+id;}
+
+function addJob(){let role=document.getElementById('jobRole').value;let id=document.getElementById('jobID').value.trim();let name=document.getElementById('jobName').value.trim()||'موظف';let salary=document.getElementById('jobSalary').value||'0';if(id.length!==7){alert('ID لازم 7 أرقام!');return;}jobs.push({id:id,name:name,role:role,salary:salary});saveAll();renderAll();document.getElementById('jobMsg').innerText='✅ تم توظيف '+name+' - '+role;}
+
+function delJob(i){if(confirm('فصل '+jobs[i].name+' ؟')){jobs.splice(i,1);saveAll();renderAll();}}
+
+function addFrame(){let name=document.getElementById('frameName').value.trim();let emoji=document.getElementById('frameEmoji').value.trim()||'🖼️';let color=document.getElementById('frameColor').value.trim()||'#FFD700';let price=document.getElementById('framePrice').value||'0';if(!name){alert('اكتب اسم الاطار!');return;}frames.push({name:name,emoji:emoji,color:color,price:price});saveAll();renderAll();}
+
+function delFrame(i){frames.splice(i,1);saveAll();renderAll();}
+
+function addBadge(){let name=document.getElementById('badgeName').value.trim();let emoji=document.getElementById('badgeEmoji').value.trim()||'⭐';let color=document.getElementById('badgeColor').value.trim()||'#FFD700';if(!name){alert('اكتب اسم الشارة!');return;}badges.push({name:name,emoji:emoji,color:color});saveAll();renderAll();}
+
+function delBadge(i){badges.splice(i,1);saveAll();renderAll();}
+
+function saveVipStyle(){vipStyle=document.getElementById('vipStyle').value;vipColor=document.getElementById('vipColor').value.trim()||'#FFD700';saveAll();renderAll();alert('✅ صار شكل الـ VIP: '+vipStyle);}
+
+function giveItem(){let id=document.getElementById('giveID').value.trim();let type=document.getElementById('giveType').value;let idx=document.getElementById('giveItem').selectedIndex;let u=users.find(x=>x.id===id);if(!u){document.getElementById('frameMsg').innerText='❌ ما لقيت هاد الـ ID';return;}if(type==='frame'){u.frame=frames[idx].emoji;}if(type==='badge'){if(!u.badges)u.badges=[];u.badges.push(badges[idx].emoji);}if(type==='vip'){u.vip=true;}saveAll();renderAll();document.getElementById('frameMsg').innerText='✅ تم اعطاء '+u.name;}
+
+function saveGiftPrice(i){let v=parseInt(document.getElementById('giftPrice_'+i).value);giftPrices[i].price=v;saveAll();renderAll();document.getElementById('giftMsg').innerText='✅ تم تعديل سعر '+giftPrices[i].name+' لـ '+v;}
+
+function delGift(i){giftPrices.splice(i,1);saveAll();renderAll();}
+
+function addGiftAdmin(){let emoji=document.getElementById('newGiftEmoji').value.trim()||'🎁';let name=document.getElementById('newGiftName').value.trim();let price=parseInt(document.getElementById('newGiftPrice').value)||0;if(!name)return;giftPrices.push({emoji:emoji,name:name,price:price});saveAll();renderAll();}
+
+function changeLevel(){rocketLevel=parseInt(document.getElementById('setLevel').value);saveAll();renderAll();}
+
+function explodeNow(){alert('💥 فجرت الصاروخ!');rocketLevel=rocketLevel>=10?1:rocketLevel+1;rocketCurrent=0;saveAll();renderAll();}
+
+function resetRocket(){rocketCurrent=0;rocketLevel=1;saveAll();renderAll();}
+
+function addAgency(){let id=document.getElementById('agencyID').value.trim();let name=document.getElementById('agencyName').value.trim()||'وكالة';agencies.push({id:id,name:name,hosts:0});saveAll();renderAll();}
+
+function clearAll(){if(confirm('متأكد؟')){localStorage.clear();location.reload();}}
+
+renderAll();
 </script>
 </body>
 </html>
