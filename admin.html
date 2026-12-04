@@ -1,88 +1,112 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة + بلاغات - Sham Talk 👑</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم البيت 🏠</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#0f0f0f;color:#fff;padding:14px;padding-bottom:120px}
-.top{display:flex;justify-content:space-between;align-items:center}.top a{color:#25F4EE;text-decoration:none;font-weight:bold}
-.badge{display:inline-flex;gap:4px;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;position:relative;overflow:hidden;animation:badgePulse 1.8s infinite}
-@keyframes badgePulse{0%{transform:scale(1)}50%{transform:scale(1.06);filter:brightness(1.35)}100%{transform:scale(1)}}
-.badge::after{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.2s infinite}
-@keyframes shine{0%{left:-60%}100%{left:130%}}
-.b-owner{background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700);background-size:200% 100%;color:#000;box-shadow:0 0 12px #FFD700}.b-admin{background:#FE2C55;color:#fff;box-shadow:0 0 12px #FE2C55}.b-live{background:#25F4EE;color:#000;box-shadow:0 0 12px #25F4EE}
-.tabs{display:flex;gap:7px;margin-top:14px;overflow-x:auto}.tabs button{background:#222;border:none;color:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap}.tabs button.active{background:#FE2C55}
-.box{background:#161616;padding:12px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.box img{width:52px;height:52px;border-radius:50%;background:#fff}
-.box .txt{flex:1}.box small{color:#aaa}
-.btns{display:flex;gap:6px;flex-wrap:wrap}.btns button{border:none;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:bold}
-.del{background:#FE2C55;color:#fff}.ok{background:#25F4EE;color:#000}.pin{background:#FFC107}
-input,select,textarea{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin-top:8px}
-.btn{background:#FE2C55;border:none;color:#fff;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:10px}
-.hidden{display:none}.perm{background:#1e1e1e;padding:12px;border-radius:12px;margin-top:10px;border:1px solid #333}
-.perm label{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #222}.perm input{width:22px;height:22px;accent-color:#FE2C55}
-.reportCard{background:#2a1215;border:1px solid #FE2C55;padding:12px;border-radius:12px;margin-top:10px;text-align:right}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#0f0f0f;color:#fff;padding:16px;padding-bottom:40px}
+h1{font-size:22px;margin-bottom:4px}
+p.sub{color:#aaa;font-size:13px;margin-bottom:16px}
+.card{background:#1c1c1c;border-radius:18px;padding:16px;margin-bottom:12px;border:1px solid #333}
+.card h2{font-size:18px;margin-bottom:12px}
+.device{background:#222;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #333}
+.device.on{border-color:#FFD700;background:#2a2505}
+.device b{font-size:16px;display:block}
+.device small{color:#aaa}
+.switch{width:64px;height:34px;background:#444;border-radius:30px;position:relative;cursor:pointer;flex-shrink:0;transition:.2s}
+.switch.on{background:#FFD700}
+.knob{width:28px;height:28px;background:#fff;border-radius:50%;position:absolute;top:3px;right:3px;transition:.2s}
+.switch.on .knob{right:33px}
+.status{font-size:12px;font-weight:900;margin-top:6px}
+.status.on{color:#FFD700}
+.status.off{color:#888}
+#log{background:#111;border-radius:10px;padding:10px;font-size:12px;color:#25F4EE;min-height:40px;margin-top:12px}
+button.refresh{width:100%;background:#FE2C55;border:none;color:#fff;padding:13px;border-radius:12px;font-weight:900;margin-top:12px;font-size:15px}
 </style>
 </head>
 <body>
-<div class="top"><h1>👑 Sham Talk - لوحة + بلاغات</h1><a href="index.html">← التطبيق</a></div>
-<p>المدير العام <span class="badge b-owner">👑 مالك</span></p>
-<div class="tabs">
-<button id="t-activate" class="active" onclick="show('activate')">✅ تفعيل بالـ ID</button>
-<button id="t-reports" onclick="show('reports')">🚨 البلاغات <span id="repBadge"></span></button>
-<button id="t-team" onclick="show('team')">👥 الموظفين</button>
+<h1>🏠 لوحة تحكم البيت</h1>
+<p class="sub">غرفة الجلوس - مربوطة مباشرة مع Firebase</p>
+
+<div class="card">
+<h2>🛋️ غرفة الجلوس</h2>
+<div class="device" id="deviceBox">
+<div>
+<b>💡 لمبة السقف</b>
+<small id="deviceId">device1 • light</small>
+<div class="status off" id="statusText">● مطفية</div>
 </div>
-<div id="sec-activate">
-<input id="aId" placeholder="🆔 ID حساب الموظف">
-<input id="aName" placeholder="اسم الموظف">
-<select id="aRole" onchange="changeRole()"><option value="admin">🛡️ ادمن</option><option value="live">👁️ مراقب بثوث</option><option value="mod">📝 مراقب محتوى</option></select>
-<div class="perm"><b>🛡️ المميزات:</b>
-<label>🗑️ حذف فيديو <input type="checkbox" id="p_delVideo" checked></label>
-<label>🚫 حظر <input type="checkbox" id="p_ban" checked></label>
-<label>💬 حذف تعليق <input type="checkbox" id="p_delComment" checked></label>
-<label>🔴 قطع بث <input type="checkbox" id="p_cutLive"></label>
-<label>👁️ دخول كمراقب <input type="checkbox" id="p_watchLive"></label>
-<label>✅ موافقة فيديو <input type="checkbox" id="p_approve" checked></label>
-<label>🚨 مراجعة البلاغات <input type="checkbox" id="p_reports" checked></label>
-<label>📌 تثبيت <input type="checkbox" id="p_pin" checked></label>
+<div class="switch" id="switchBtn" onclick="toggleLight()">
+<div class="knob"></div>
 </div>
-<button class="btn" onclick="activate()">✅ تفعيل + إرسال إشعار</button><p id="msg" style="color:#25F4EE;margin-top:8px"></p>
 </div>
-<div id="sec-reports" class="hidden">
-<h3 style="margin-top:12px">🚨 البلاغات الواصلة من المستخدمين</h3>
-<p style="color:#aaa">كل بلاغ بيوصلك هون و بيوصل للمراقبين - انت بتقرر: حذف / حظر / تجاهل</p>
-<div id="reportList"></div>
-<button class="btn" style="background:#222" onclick="clearReports()">🗑️ مسح كل البلاغات</button>
+<div id="log">جاري الاتصال بـ Firebase...</div>
+<button class="refresh" onclick="location.reload()">🔄 تحديث</button>
 </div>
-<div id="sec-team" class="hidden"><h3 style="margin-top:12px">👥 الموظفين</h3><div id="teamList"></div></div>
-<script>
-function show(s){['activate','reports','team'].forEach(function(x){document.getElementById('sec-'+x).classList.add('hidden');document.getElementById('t-'+x).classList.remove('active')});document.getElementById('sec-'+s).classList.remove('hidden');document.getElementById('t-'+s).classList.add('active'); if(s==='reports') renderReports()}
-function getStaff(){try{return JSON.parse(localStorage.getItem('sham_staff')||'[]')}catch(e){return[]}}
-function saveStaff(s){localStorage.setItem('sham_staff',JSON.stringify(s))}
-function getNotifs(){try{return JSON.parse(localStorage.getItem('sham_notifs')||'[]')}catch(e){return[]}}
-function changeRole(){let r=document.getElementById('aRole').value;let ids=['p_delVideo','p_ban','p_delComment','p_cutLive','p_watchLive','p_approve','p_reports','p_pin'];ids.forEach(function(id){document.getElementById(id).checked=false});if(r==='admin'){['p_delVideo','p_ban','p_delComment','p_approve','p_reports','p_pin'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='live'){['p_cutLive','p_watchLive','p_reports'].forEach(function(id){document.getElementById(id).checked=true})}if(r==='mod'){['p_delComment','p_approve','p_reports'].forEach(function(id){document.getElementById(id).checked=true})}}
-function activate(){
-let id=document.getElementById('aId').value.trim(); if(!id){alert('اكتب ID');return}
-let name=document.getElementById('aName').value.trim()||'موظف'; let role=document.getElementById('aRole').value; let roleName=role==='admin'?'ادمن':role==='live'?'مراقب بثوث':'مراقب محتوى';
-let perms={delVideo:document.getElementById('p_delVideo').checked,ban:document.getElementById('p_ban').checked,delComment:document.getElementById('p_delComment').checked,cutLive:document.getElementById('p_cutLive').checked,watchLive:document.getElementById('p_watchLive').checked,approve:document.getElementById('p_approve').checked,reports:document.getElementById('p_reports').checked,pin:document.getElementById('p_pin').checked};
-let staff=getStaff(); staff=staff.filter(function(s){return s.id!==id}); staff.push({id:id,name:name,role:role,perms:perms}); saveStaff(staff);
-let notifs=getNotifs(); notifs.push({id:id,title:'🎉 تم توظيفك!',text:'مبروك '+name+' تم توظيفك '+roleName+' 🔥',role:roleName,time:new Date().toLocaleString('ar')}); localStorage.setItem('sham_notifs',JSON.stringify(notifs));
-alert('تم تفعيل '+name+' ✅'); renderTeam();
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFADySMlwHhZFiNNaUxD0bOOj45KX8290",
+  authDomain: "sham-talk.firebaseapp.com",
+  projectId: "sham-talk",
+  storageBucket: "sham-talk.firebasestorage.app",
+  messagingSenderId: "774769715134",
+  appId: "1:774769715134:web:c9225a842f5627686efbef"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// المسار اللي عملناه: rooms / room1 / devices / device1
+const deviceRef = doc(db, "rooms", "room1", "devices", "device1");
+let currentIsOn = false;
+
+const box = document.getElementById('deviceBox');
+const sw = document.getElementById('switchBtn');
+const statusText = document.getElementById('statusText');
+const log = document.getElementById('log');
+
+function render(){
+  if(currentIsOn){
+    box.classList.add('on');
+    sw.classList.add('on');
+    statusText.textContent = '● شغالة';
+    statusText.className = 'status on';
+  } else {
+    box.classList.remove('on');
+    sw.classList.remove('on');
+    statusText.textContent = '● مطفية';
+    statusText.className = 'status off';
+  }
 }
-function renderTeam(){let staff=getStaff(); let html=staff.length?'':'<p style="color:#aaa">لسا ما فعّلت حدا</p>'; staff.forEach(function(s,i){let badge=s.role==='admin'?'🛡️ ADMIN':s.role==='live'?'👁️ مراقب LIVE':'📝 مراقب'; html+='<div class="box"><img src="logo.png"><div class="txt"><b>'+s.name+'</b> <span class="badge b-admin">'+badge+'</span><br><small>🆔 ID: '+s.id+'</small></div><div class="btns"><button class="del" onclick="removeStaff('+i+')">إلغاء التفعيل</button></div></div>'}); document.getElementById('teamList').innerHTML=html}
-function removeStaff(i){let s=getStaff(); s.splice(i,1); saveStaff(s); renderTeam()}
-function renderReports(){
-let reps=JSON.parse(localStorage.getItem('sham_reports')||'[]');
-document.getElementById('repBadge').textContent=reps.filter(function(x){return x.status==='جديد'}).length? '('+reps.filter(function(x){return x.status==='جديد'}).length+')':'';
-let h=''; if(!reps.length) h='<p style="color:#aaa;margin-top:10px">ما في بلاغات ✅ الوضع تمام</p>';
-reps.forEach(function(r,i){
-h+='<div class="reportCard"><b>🚨 بلاغ على: '+r.target+'</b><br>السبب: '+r.reason+'<br>'+(r.note?'تفاصيل: '+r.note+'<br>':'')+'<small>'+r.time+' - الحالة: '+r.status+'</small><br><button style="background:#FE2C55;border:none;color:#fff;padding:8px 10px;border-radius:8px;margin:4px" onclick="handleReport('+i+',\'حذف الفيديو\')">🗑️ حذف الفيديو</button><button style="background:#333;border:none;color:#fff;padding:8px 10px;border-radius:8px;margin:4px" onclick="handleReport('+i+',\'حظر الشخص\')">🚫 حظر الشخص</button><button style="background:#25F4EE;border:none;padding:8px 10px;border-radius:8px;margin:4px" onclick="handleReport('+i+',\'تم التجاهل\')">تجاهل</button></div>';
+
+onSnapshot(deviceRef, (snap)=>{
+  if(!snap.exists()){
+    log.textContent = '❌ ما لقيت device1 في Firebase - تأكد من المسار';
+    return;
+  }
+  currentIsOn = snap.data().isOn === true;
+  render();
+  log.textContent = '✅ متصل - الحالة الحالية: ' + (currentIsOn ? 'شغالة' : 'مطفية') + ' - ' + new Date().toLocaleTimeString('ar');
+}, (err)=>{
+  log.textContent = '❌ خطأ اتصال: ' + err.message + ' - تأكد من Rules';
 });
-document.getElementById('reportList').innerHTML=h;
+
+window.toggleLight = async function(){
+  const newVal = !currentIsOn;
+  log.textContent = '⏳ عم نغير لـ ' + (newVal ? 'شغالة' : 'مطفية') + '...';
+  try{
+    await updateDoc(deviceRef, { isOn: newVal });
+  }catch(e){
+    alert('ما قدر يغير: ' + e.message + '\n\nروح على Firestore > Rules وحط allow read, write');
+    log.textContent = '❌ ' + e.message;
+  }
 }
-function handleReport(i,a){let reps=JSON.parse(localStorage.getItem('sham_reports')||'[]'); reps[i].status=a; localStorage.setItem('sham_reports',JSON.stringify(reps)); alert('تم: '+a+' ✅'); renderReports()}
-function clearReports(){if(confirm('تمسح كل البلاغات؟')){localStorage.setItem('sham_reports','[]'); renderReports()}}
-renderTeam(); renderReports();
 </script>
 </body>
 </html>
