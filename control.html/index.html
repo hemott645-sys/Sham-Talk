@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة اللمبة</title>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<style>
+body{font-family:Arial;text-align:center;padding:40px;background:#111;color:white}
+button{padding:20px 40px;font-size:22px;border-radius:15px;border:none;background:gold}
+</style>
+</head>
+<body>
+<h1>💡 لمبة السقف</h1>
+<h2 id="status">جاري التحميل...</h2>
+<button onclick="toggle()">شغّل / طفّي</button>
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyB-EXAMPLE-REPLACE-ME",
+  authDomain: "sham-talk.firebaseapp.com",
+  databaseURL: "https://sham-talk-default-rtdb.firebaseio.com",
+  projectId: "sham-talk",
+  storageBucket: "sham-talk.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+var ref = db.ref("rooms/room1/devices/device1/isOn");
+ref.on("value", function(snap){
+  var on = snap.val();
+  document.getElementById("status").innerText = on ? "شغالة ✅" : "مطفية ❌";
+  window._current = on;
+});
+function toggle(){ ref.set(!window._current); }
+</script>
+</body>
+  </html>
